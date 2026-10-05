@@ -1,7 +1,7 @@
 import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer, Numeric
+from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database.models.base import Base
@@ -58,6 +58,11 @@ class ProgressRecord(Base):
     )
 
     __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "date",
+            name="uq_progress_records_user_date",
+        ),
         CheckConstraint(
             "weight_kg BETWEEN 20 AND 300 OR weight_kg IS NULL",
             name="ck_progress_records_weight_kg",

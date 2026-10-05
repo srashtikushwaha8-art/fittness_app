@@ -30,13 +30,14 @@ class User(Base):
     created_at: Mapped[datetime.date] = mapped_column(
         DateTime,
         nullable=False,
-        default=datetime.utcnow,
+        default=lambda: datetime.datetime.now(datetime.timezone.utc),
     )
 
-    last_login_at: Mapped[datetime.date | None] = mapped_column(
-        DateTime,
-        nullable=True,
-    )
+    last_login_at: Mapped[datetime.datetime | None] = mapped_column(
+    DateTime,
+    nullable=True,
+  )
+    
 
     __table_args__ = (
         CheckConstraint(

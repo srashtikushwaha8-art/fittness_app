@@ -1,7 +1,7 @@
 import datetime
 from decimal import Decimal
 
-from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer, Numeric
+from sqlalchemy import CheckConstraint, Date, ForeignKey, Integer, Numeric, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from database.models.base import Base
@@ -50,6 +50,11 @@ class NutritionRecord(Base):
     )
 
     __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "date",
+            name="uq_nutrition_records_user_date",
+        ),
         CheckConstraint(
             "calories >= 0 OR calories IS NULL",
             name="ck_nutrition_records_calories",
