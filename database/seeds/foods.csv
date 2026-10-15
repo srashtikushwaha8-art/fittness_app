@@ -1,0 +1,20 @@
+name,serving_desc,calories,protein_g,carbs_g,fat_g,fiber_g,category,veg_type,meal_type
+roti,"40 g whole-wheat atta (flour basis for 1 roti)",128.1,4.23,25.67,0.61,4.54,cereal,vegan,any
+rice,"100 g raw milled rice",356.3,7.94,78.24,0.52,2.81,cereal,vegan,any
+oats,"100 g rolled oats, dry (USDA-based)",379.0,13.15,57.7,6.52,10.0,cereal,vegan,breakfast
+dal,"100 g lentil dal, dry",322.3,24.35,52.53,0.75,10.43,legume,vegan,any
+rajma,"100 g red kidney beans, dry",299.2,19.91,48.61,1.77,16.57,legume,vegan,any
+chana,"100 g Bengal gram, whole, dry",287.0,18.77,39.56,5.11,25.22,legume,vegan,any
+soybean,"100 g brown soya bean, dry",381.5,35.58,12.79,19.82,21.55,legume,vegan,any
+paneer,"100 g paneer",257.9,18.86,12.41,14.78,0,dairy,vegetarian,any
+tofu,"100 g firm tofu, raw (USDA)",144.0,17.3,0.5,8.7,2.3,soy,vegan,any
+curd,"100 g plain whole-milk curd (USDA yogurt)",61.0,3.5,4.7,3.3,0,dairy,vegetarian,any
+milk,"100 g whole cow milk",72.9,3.26,4.94,4.48,0,dairy,vegetarian,any
+egg,"100 g whole boiled poultry egg",147.7,13.43,0,10.54,0,egg,eggetarian,any
+chicken,"100 g skinless chicken breast, raw",168.3,21.81,0,9,0,poultry,non_vegetarian,any
+fish,"100 g Rohu, raw",102.3,19.71,0,2.39,0,fish,non_vegetarian,any
+peanuts,"100 g groundnut",520.1,23.65,17.27,39.63,10.38,nut,vegan,snack
+fruits,"100 g banana, ripe (Robusta)",105.2,1.23,23.63,0.33,1.94,fruit,vegan,snack
+vegetables,"100 g cauliflower",22.9,2.15,2.03,0.44,3.71,vegetable,vegan,any
+nuts,"100 g almond",609.2,18.41,3.04,58.49,13.06,nut,vegan,snack
+seeds,"100 g linseeds (flaxseed)",443.8,18.55,10.99,35.67,26.17,seed,vegan,snack
