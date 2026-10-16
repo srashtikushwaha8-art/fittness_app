@@ -1,7 +1,9 @@
 import time
 import uuid
+from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend.core import config
@@ -49,3 +51,8 @@ async def security_and_request_id(request: Request, call_next):
 @app.get("/api/health")
 async def health():
     return {"status": "ok"}
+
+
+# Keep this mount last so frontend paths cannot shadow API routes.
+frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
+app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
