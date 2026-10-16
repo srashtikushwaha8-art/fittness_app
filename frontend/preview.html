@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#0A0A0B">
   <title>FitWise design tokens preview</title>
   <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/nav.js"></script>
 </head>
 <body>
-  <!-- TEMPORARY DESIGN PREVIEW: remove after visual review; this is not a product page. -->
-  <a class="skip-link" href="#main">Skip to preview</a>
-  <main id="main" class="preview-shell stack">
+  <div id="site-header"></div>
+  <main id="main-content" class="preview-shell stack" tabindex="-1">
     <header class="stack">
       <p class="eyebrow">Temporary style preview</p>
       <h1>Build a <span class="heading-bold">stronger</span> routine.</h1>
@@ -20,16 +20,16 @@
     <section class="preview-section" aria-labelledby="colors-title">
       <h2 id="colors-title">Color <span class="heading-bold">tokens</span></h2>
       <div class="preview-grid">
-        <div class="card token-row"><span class="token-swatch swatch-bg"></span><span>--bg · #0A0A0B</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-card"></span><span>--card · #1B1B1D</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-card2"></span><span>--card2 · #252528</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-line"></span><span>--line · rgba(255,255,255,.07)</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-red"></span><span>--red · #D93025</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-redt"></span><span>--redt · #FF5A4F</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-text"></span><span>--text · #F5F5F7</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-muted"></span><span>--muted · #9A9AA0</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-amber"></span><span>--amber · #F2B84B</span></div>
-        <div class="card token-row"><span class="token-swatch swatch-green"></span><span>--green · #4CC38A</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-bg"></span><span>--bg Â· #0A0A0B</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-card"></span><span>--card Â· #1B1B1D</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-card2"></span><span>--card2 Â· #252528</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-line"></span><span>--line Â· rgba(255,255,255,.07)</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-red"></span><span>--red Â· #D93025</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-redt"></span><span>--redt Â· #FF5A4F</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-text"></span><span>--text Â· #F5F5F7</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-muted"></span><span>--muted Â· #9A9AA0</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-amber"></span><span>--amber Â· #F2B84B</span></div>
+        <div class="card token-row"><span class="token-swatch swatch-green"></span><span>--green Â· #4CC38A</span></div>
       </div>
     </section>
 
@@ -39,7 +39,7 @@
         <h1>Light heading <span class="heading-bold">bold word</span></h1>
         <h2>Heading two with <span class="heading-bold">emphasis</span></h2>
         <p>Body copy stays clear, comfortable, and readable on the dark surface.</p>
-        <p class="muted">Muted supporting text · <a href="#components">Link style</a></p>
+        <p class="muted">Muted supporting text Â· <a href="#components">Link style</a></p>
       </div>
     </section>
 
@@ -50,7 +50,7 @@
           <span class="chip">4 px</span><span class="chip">8 px</span><span class="chip">12 px</span><span class="chip">16 px</span>
           <span class="chip">24 px</span><span class="chip">32 px</span><span class="chip">48 px</span><span class="chip">64 px</span>
         </div>
-        <p class="muted">Cards 24 px · inputs 18 px · small 12 px · pills 999 px</p>
+        <p class="muted">Cards 24 px Â· inputs 18 px Â· small 12 px Â· pills 999 px</p>
       </div>
     </section>
 
@@ -81,5 +81,6 @@
       </div>
     </section>
   </main>
+  <div id="site-footer"></div>
 </body>
 </html>

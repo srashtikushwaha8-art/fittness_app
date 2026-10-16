@@ -18,6 +18,13 @@ def test_health_returns_ok():
     assert response.json() == {"status": "ok"}
 
 
+def test_nav_module_is_served():
+    response = client.get("/js/nav.js")
+    assert response.status_code == 200
+    assert "text/javascript" in response.headers["content-type"]
+    assert 'textContent = "FitWise"' in response.text
+
+
 def test_unknown_url_returns_error_envelope():
     response = client.get("/api/does-not-exist")
     assert response.status_code == 404

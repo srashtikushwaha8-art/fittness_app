@@ -179,3 +179,100 @@ a:hover { color: var(--text); }
     transition-duration: .01ms !important;
   }
 }
+
+/* Shared FitWise navigation (Step 1.6). */
+.site-header {
+  position: sticky;
+  z-index: 10;
+  top: 0;
+  display: flex;
+  min-height: 72px;
+  align-items: center;
+  gap: 28px;
+  padding: 0 max(24px, calc((100vw - 1200px) / 2));
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.site-brand {
+  color: var(--redt);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -.04em;
+  text-decoration: none;
+}
+.desktop-nav { display: flex; flex: 1; align-items: center; justify-content: center; gap: 8px; }
+.desktop-nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  padding: 0 15px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: .94rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.desktop-nav a[aria-current="page"] { background: #fff; color: #171719; }
+.desktop-nav svg { display: none; }
+.profile-link {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: var(--text);
+  text-decoration: none;
+}
+.profile-link svg { display: block; }
+.mobile-tabs { display: none; }
+.site-footer {
+  padding: 28px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: .875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+.site-footer p { max-width: 760px; margin: 0 auto; }
+.skip-link:focus { position: fixed; min-height: 44px; }
+
+@media (max-width: 819px) {
+  body { padding-bottom: 92px; }
+  .site-header { min-height: 64px; justify-content: space-between; padding: 0 18px; }
+  .desktop-nav { display: none; }
+  .mobile-tabs {
+    position: fixed;
+    z-index: 10;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 12px;
+    display: flex;
+    height: 62px;
+    align-items: center;
+    justify-content: space-around;
+    padding: 5px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--card);
+    box-shadow: 0 5px 24px #0006;
+  }
+  .mobile-tab {
+    display: flex;
+    width: 52px;
+    height: 52px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .mobile-tab[aria-current="page"] { background: var(--red); color: #fff; }
+  .mobile-tab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .site-footer { padding-bottom: 26px; }
+}
+
+
+/* Shared FitWise navigation (Step 1.6). */
