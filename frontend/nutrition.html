@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Nutrition & Diet Plan - FitWise</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/nav.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="preview-shell stack" tabindex="-1">
+    <header class="stack">
+      <p class="eyebrow">Evidence-Based Indian Nutrition</p>
+      <h1>Your Personalized <span class="heading-bold">Diet Plan</span>.</h1>
+      <p class="muted">Whole-food meal plans matched to your body's energy needs, protein goals, and dietary preferences.</p>
+    </header>
+
+    <div id="status-alert" class="alert" role="alert" aria-live="polite"></div>
+
+    <!-- Section 1: Today's Diet Plan -->
+    <section class="stack" aria-labelledby="diet-heading">
+      <div class="cluster" style="justify-content: space-between;">
+        <h2 id="diet-heading" style="font-size: 1.75rem;">Daily <span class="heading-bold">Meal Allocation</span></h2>
+        <a href="/profile.html" class="chip">Edit Targets & Diet</a>
+      </div>
+
+      <div id="diet-loading" class="card stack" style="text-align: center; padding-block: var(--space-6);">
+        <p class="muted">Loading your personalized meal plan...</p>
+      </div>
+
+      <div id="diet-no-profile" class="card card--glow stack" style="display: none; text-align: center; padding-block: var(--space-7);">
+        <h3>Profile Required</h3>
+        <p class="muted">To generate a custom meal plan matching your exact calorie and protein requirements, please complete your profile first.</p>
+        <div style="margin-top: var(--space-4);">
+          <a href="/profile.html" class="btn btn--primary">Complete My Profile</a>
+        </div>
+      </div>
+
+      <div id="diet-container" class="stack" style="display: none;">
+        <!-- Targets vs Totals Summary -->
+        <article class="card card--glow stack">
+          <div class="cluster" style="justify-content: space-between;">
+            <div>
+              <span class="eyebrow">Macro Targets</span>
+              <h3 id="plan-targets-summary" style="margin-top: 4px;">-- kcal &middot; -- g Protein</h3>
+            </div>
+            <div id="plan-totals-badge" class="chip chip--selected">Totals: -- kcal</div>
+          </div>
+
+          <div class="preview-grid" style="grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: var(--space-3);">
+            <div class="card" style="background: var(--card2); padding: var(--space-3);">
+              <span class="muted" style="font-size: 0.85rem;">Total Protein</span>
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--green);" id="sum-protein">-- g</div>
+            </div>
+            <div class="card" style="background: var(--card2); padding: var(--space-3);">
+              <span class="muted" style="font-size: 0.85rem;">Total Carbs</span>
+              <div style="font-size: 1.4rem; font-weight: 700;" id="sum-carbs">-- g</div>
+            </div>
+            <div class="card" style="background: var(--card2); padding: var(--space-3);">
+              <span class="muted" style="font-size: 0.85rem;">Healthy Fats</span>
+              <div style="font-size: 1.4rem; font-weight: 700;" id="sum-fat">-- g</div>
+            </div>
+            <div class="card" style="background: var(--card2); padding: var(--space-3);">
+              <span class="muted" style="font-size: 0.85rem;">Dietary Fiber</span>
+              <div style="font-size: 1.4rem; font-weight: 700; color: var(--amber);" id="sum-fiber">-- g</div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 Meal Cards Grid -->
+        <div id="meals-grid" class="preview-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: var(--space-5);"></div>
+
+        <p class="muted" style="font-size: 0.85rem; font-style: italic; text-align: center;" id="diet-disclaimer">
+          This meal plan provides estimated guidance based on typical Indian food preparations. It does not replace medical nutrition therapy.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section 2: Indian Food Database Explorer -->
+    <section class="stack" style="margin-top: var(--space-6);" aria-labelledby="foods-heading">
+      <header class="stack" style="gap: var(--space-2);">
+        <h2 id="foods-heading" style="font-size: 1.75rem;">Indian Food <span class="heading-bold">Database</span></h2>
+        <p class="muted">Explore calorie and macro breakdowns for verified staples in our database.</p>
+      </header>
+
+      <div class="card stack">
+        <div class="cluster" style="gap: var(--space-3);">
+          <div class="form-field" style="flex: 1; min-width: 220px;">
+            <label for="food-search-input" class="sr-only">Search foods</label>
+            <input id="food-search-input" type="search" placeholder="Search by name (e.g. roti, paneer, dal, oats)...">
+          </div>
+
+          <div class="form-field" style="min-width: 160px;">
+            <label for="diet-filter-select" class="sr-only">Filter by diet</label>
+            <select id="diet-filter-select">
+              <option value="">All Diets</option>
+              <option value="vegan">Vegan Only</option>
+              <option value="vegetarian">Vegetarian</option>
+              <option value="eggetarian">Eggetarian</option>
+              <option value="non_vegetarian">Non-Vegetarian</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="foods-grid" class="preview-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-3);"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module">
+    import { apiRequest } from "/js/services/api.js";
+
+    const dietLoading = document.getElementById("diet-loading");
+    const dietNoProfile = document.getElementById("diet-no-profile");
+    const dietContainer = document.getElementById("diet-container");
+    const mealsGrid = document.getElementById("meals-grid");
+
+    const foodsGrid = document.getElementById("foods-grid");
+    const foodSearchInput = document.getElementById("food-search-input");
+    const dietFilterSelect = document.getElementById("diet-filter-select");
+
+    // 1. Load Diet Plan
+    async function loadDietPlan() {
+      try {
+        const plan = await apiRequest("/api/diet-plan");
+        dietLoading.style.display = "none";
+        dietContainer.style.display = "grid";
+
+        document.getElementById("plan-targets-summary").textContent =
+          `${plan.targets.calories} kcal &middot; ${plan.targets.protein_g} g Protein Target`;
+        document.getElementById("plan-totals-badge").textContent =
+          `Planned: ${plan.totals.calories} kcal (${plan.totals.protein_g} g Prot)`;
+
+        document.getElementById("sum-protein").textContent = `${plan.totals.protein_g} g`;
+        document.getElementById("sum-carbs").textContent = `${plan.totals.carbs_g} g`;
+        document.getElementById("sum-fat").textContent = `${plan.totals.fat_g} g`;
+        document.getElementById("sum-fiber").textContent = `${plan.totals.fiber_g} g`;
+        document.getElementById("diet-disclaimer").textContent = plan.disclaimer;
+
+        mealsGrid.innerHTML = "";
+        for (const meal of plan.meals) {
+          const card = document.createElement("article");
+          card.className = "card stack";
+          card.style.background = "var(--card)";
+
+          const header = document.createElement("header");
+          header.className = "cluster";
+          header.style.justifyContent = "space-between";
+
+          const title = document.createElement("h3");
+          title.style.margin = "0";
+          title.textContent = meal.title;
+
+          const badge = document.createElement("span");
+          badge.className = "chip";
+          badge.textContent = `${meal.kcal} kcal &middot; ${meal.protein_g}g P`;
+
+          header.appendChild(title);
+          header.appendChild(badge);
+          card.appendChild(header);
+
+          const ul = document.createElement("ul");
+          ul.className = "stack";
+          ul.style.gap = "var(--space-3)";
+          ul.style.paddingLeft = "0";
+          ul.style.listStyle = "none";
+          ul.style.margin = "0";
+
+          for (const item of meal.items) {
+            const li = document.createElement("li");
+            li.className = "card";
+            li.style.background = "var(--card2)";
+            li.style.padding = "var(--space-3)";
+
+            const itemHead = document.createElement("div");
+            itemHead.className = "cluster";
+            itemHead.style.justifyContent = "space-between";
+
+            const name = document.createElement("strong");
+            name.textContent = item.food;
+            name.style.fontSize = "1.05rem";
+
+            const cal = document.createElement("span");
+            cal.className = "muted";
+            cal.style.fontSize = "0.9rem";
+            cal.textContent = `${item.kcal} kcal (${item.protein_g}g P)`;
+
+            itemHead.appendChild(name);
+            itemHead.appendChild(cal);
+
+            const serving = document.createElement("div");
+            serving.className = "muted";
+            serving.style.fontSize = "0.85rem";
+            serving.style.marginTop = "2px";
+            serving.textContent = item.serving;
+
+            const reason = document.createElement("div");
+            reason.style.fontSize = "0.85rem";
+            reason.style.color = "var(--text)";
+            reason.style.marginTop = "var(--space-2)";
+            reason.textContent = `💡 ${item.reason}`;
+
+            li.appendChild(itemHead);
+            li.appendChild(serving);
+            li.appendChild(reason);
+            ul.appendChild(li);
+          }
+
+          card.appendChild(ul);
+          mealsGrid.appendChild(card);
+        }
+      } catch (err) {
+        dietLoading.style.display = "none";
+        if (err.status === 404) {
+          dietNoProfile.style.display = "grid";
+        } else {
+          dietNoProfile.style.display = "grid";
+          dietNoProfile.querySelector("h3").textContent = "Unable to load plan";
+          dietNoProfile.querySelector("p").textContent = err.message || "An unexpected error occurred.";
+        }
+      }
+    }
+
+    // 2. Load Food Catalog
+    async function loadFoods() {
+      const q = foodSearchInput.value.trim();
+      const diet = dietFilterSelect.value;
+      const params = new URLSearchParams();
+      if (q) params.set("q", q);
+      if (diet) params.set("diet", diet);
+
+      try {
+        const res = await apiRequest(`/api/foods?${params.toString()}`);
+        foodsGrid.innerHTML = "";
+
+        if (res.items.length === 0) {
+          const empty = document.createElement("p");
+          empty.className = "muted";
+          empty.textContent = "No matching foods found.";
+          foodsGrid.appendChild(empty);
+          return;
+        }
+
+        for (const food of res.items) {
+          const card = document.createElement("div");
+          card.className = "card";
+          card.style.background = "var(--card2)";
+          card.style.padding = "var(--space-3)";
+
+          const head = document.createElement("div");
+          head.className = "cluster";
+          head.style.justifyContent = "space-between";
+
+          const name = document.createElement("strong");
+          name.textContent = food.name.charAt(0).toUpperCase() + food.name.slice(1);
+
+          const tag = document.createElement("span");
+          tag.className = "chip";
+          tag.style.fontSize = "0.75rem";
+          tag.style.minHeight = "28px";
+          tag.style.padding = "2px 8px";
+          tag.textContent = food.veg_type;
+
+          head.appendChild(name);
+          head.appendChild(tag);
+
+          const desc = document.createElement("small");
+          desc.className = "muted";
+          desc.textContent = food.serving_desc;
+
+          const stats = document.createElement("div");
+          stats.className = "cluster";
+          stats.style.gap = "var(--space-2)";
+          stats.style.marginTop = "var(--space-2)";
+          stats.style.fontSize = "0.85rem";
+          stats.innerHTML = `
+            <span>🔥 <strong>${Math.round(food.calories)}</strong> kcal</span>
+            <span>💪 <strong>${food.protein_g}</strong>g P</span>
+            <span>🌾 <strong>${food.carbs_g}</strong>g C</span>
+          `;
+
+          card.appendChild(head);
+          card.appendChild(desc);
+          card.appendChild(stats);
+          foodsGrid.appendChild(card);
+        }
+      } catch (err) {
+        console.error("Food search error:", err);
+      }
+    }
+
+    let debounceTimer;
+    foodSearchInput.addEventListener("input", () => {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(loadFoods, 250);
+    });
+
+    dietFilterSelect.addEventListener("change", loadFoods);
+
+    loadDietPlan();
+    loadFoods();
+  </script>
+</body>
+</html>
+

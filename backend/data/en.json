@@ -1,0 +1,1998 @@
+{
+  "version": "0.1.0",
+  "language": "en",
+  "exercises": [
+    {
+      "id": "archer-push-up",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-push",
+      "laterality": "alternating",
+      "equipment": [],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "front-delts",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "push-up",
+      "regions": [
+        "chest"
+      ],
+      "name": "Archer Push-Up",
+      "aliases": [],
+      "steps": [
+        "Start in a high plank on the floor with your hands set very wide and fingers turned slightly outward.",
+        "Brace your abs and squeeze your glutes so your body forms a rigid straight line from head to heels.",
+        "Shift your chest toward one hand and bend that elbow to lower down while keeping your opposite arm straight.",
+        "Press powerfully back up to center, then lower toward the opposite hand, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Move your shoulders and hips together as one unit without sagging your lower back.",
+        "Keep the assisting hand planted steadily rather than rolling onto the outer edge of your wrist."
+      ],
+      "media": "media/archer-push-up.gif"
+    },
+    {
+      "id": "band-close-grip-push-up",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "chest",
+          "triceps"
+        ],
+        "secondary": [
+          "front-delts"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "push-up",
+      "regions": [
+        "arms",
+        "chest"
+      ],
+      "name": "Band Close-Grip Push-Up",
+      "aliases": [],
+      "steps": [
+        "Drape the band across your upper back and pin the ends under your palms with your hands just inside shoulder width.",
+        "Step your feet back into a straight high plank with your abs and glutes tightly braced.",
+        "Bend your elbows straight back alongside your ribs to lower your chest smoothly toward the floor.",
+        "Press firmly through your palms against the band's tension to straighten your arms back to the plank."
+      ],
+      "tips": [
+        "Maintain a straight line from your head to your heels without letting your lower back sag.",
+        "Keep your elbows close to your ribs as you lower."
+      ],
+      "media": "media/band-close-grip-push-up.gif"
+    },
+    {
+      "id": "band-bench-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "bench",
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "front-delts",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "chest"
+      ],
+      "name": "Band Bench Press",
+      "aliases": [],
+      "steps": [
+        "Loop a resistance band across your upper back or under a flat bench and lie back with your feet planted firmly on the floor.",
+        "Grip both ends beside your chest with your shoulder blades retracted and elbows angled roughly 45 degrees from your torso.",
+        "Press both hands straight up over your chest until your arms are extended.",
+        "Lower your hands smoothly back to chest height while resisting the band's pull."
+      ],
+      "tips": [
+        "Keep your wrists stacked directly over your elbows throughout each repetition.",
+        "Anchor your upper back on the bench so the band stays securely in place below your neck."
+      ],
+      "media": "media/band-bench-press.gif"
+    },
+    {
+      "id": "barbell-bench-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "front-delts",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "chest"
+      ],
+      "name": "Barbell Bench Press",
+      "aliases": [
+        "Bench Press"
+      ],
+      "steps": [
+        "Lie on the bench with your feet planted and take a full overhand grip just outside shoulder width.",
+        "Set your shoulder blades against the bench, brace your trunk and unrack the bar over your shoulders.",
+        "Lower the bar smoothly to your mid-to-lower chest with your elbows angled roughly 45 degrees from your torso.",
+        "Drive the bar up and slightly back over your shoulders until your arms extend fully."
+      ],
+      "tips": [
+        "Keep your upper back and glutes anchored to the bench with your wrists stacked directly over your elbows.",
+        "Touch your chest under control without bouncing the bar upward."
+      ],
+      "media": "media/barbell-bench-press.gif"
+    },
+    {
+      "id": "cable-standing-chest-fly",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "cable-machine"
+      ],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "front-delts"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "chest"
+      ],
+      "name": "Cable Standing Chest Fly",
+      "aliases": [
+        "Cable Crossover"
+      ],
+      "steps": [
+        "Stand centered ahead of two chest-height pulleys in a staggered stance with one handle in each hand.",
+        "Brace your core with a slight forward lean and open your arms wide with softly bent elbows.",
+        "Sweep both handles forward in wide arcs until your hands meet in front of your chest.",
+        "Squeeze your chest briefly, then open your arms back under control until your elbows align with your torso."
+      ],
+      "tips": [
+        "Hold a slight bend in your elbows throughout the fly.",
+        "Keep your shoulders down and back instead of shrugging or leaning farther forward to close your hands."
+      ],
+      "media": "media/cable-standing-chest-fly.gif"
+    },
+    {
+      "id": "ring-chest-fly",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "gymnastic-rings"
+      ],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "abs",
+          "biceps",
+          "front-delts"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "chest"
+      ],
+      "name": "Ring Chest Fly",
+      "aliases": [
+        "Ring Fly",
+        "Gymnastic Ring Fly"
+      ],
+      "steps": [
+        "Set gymnastic rings low near the floor and support yourself in a high plank with straight arms and palms facing inward.",
+        "Brace your abs and glutes tightly while holding a slight, fixed soft bend in both elbows.",
+        "Open your arms smoothly out to the sides to lower your chest between the rings until you feel a firm pectoral stretch.",
+        "Squeeze your chest hard to sweep the rings smoothly back together beneath your shoulders."
+      ],
+      "tips": [
+        "Raise the rings higher to reduce leverage until you can control the full range without sagging at the hips.",
+        "Keep your elbows softly bent at the same angle rather than turning the fly into a push-up."
+      ],
+      "media": "media/ring-chest-fly.gif"
+    },
+    {
+      "id": "assisted-chest-dip",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "machine"
+      ],
+      "muscles": {
+        "primary": [
+          "chest"
+        ],
+        "secondary": [
+          "front-delts",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "chest-dip",
+      "regions": [
+        "chest"
+      ],
+      "name": "Assisted Chest Dip",
+      "aliases": [],
+      "steps": [
+        "Set the counterweight on an assisted dip machine, grip the wide handles firmly, and kneel carefully onto the assistance pad.",
+        "Lean your chest slightly forward, pack your shoulders down, and brace your core.",
+        "Bend your elbows slowly outward and back to lower your torso until you feel a controlled stretch across your chest.",
+        "Press firmly down through both handles to extend your arms back to the top without letting the pad bounce."
+      ],
+      "tips": [
+        "Keep your shoulders pulled down away from your ears at the bottom of each repetition.",
+        "Step off one knee at a time while controlling the pad smoothly back to its rest."
+      ],
+      "media": "media/assisted-chest-dip.gif"
+    },
+    {
+      "id": "assisted-triceps-dip",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "machine"
+      ],
+      "muscles": {
+        "primary": [
+          "triceps"
+        ],
+        "secondary": [
+          "chest",
+          "front-delts"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "triceps-dip",
+      "regions": [
+        "arms"
+      ],
+      "name": "Assisted Triceps Dip",
+      "aliases": [],
+      "steps": [
+        "Set the counterweight on an assisted dip machine, grip the narrow handles with locked arms, and kneel carefully on the assistance pad.",
+        "Keep your torso upright, shoulders packed down, and elbows pointed straight behind you.",
+        "Bend your elbows close to your ribs to lower yourself smoothly until your upper arms reach roughly parallel.",
+        "Press firmly down through both hands to straighten your arms back to the top without locking violently."
+      ],
+      "tips": [
+        "Keep your elbows tucked close to your sides to maintain focus on your triceps.",
+        "Stop descending before your shoulders roll forward or feel pinched."
+      ],
+      "media": "media/assisted-triceps-dip.gif"
+    },
+    {
+      "id": "archer-pull-up",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-pull",
+      "laterality": "alternating",
+      "equipment": [
+        "pull-up-bar"
+      ],
+      "muscles": {
+        "primary": [
+          "lats"
+        ],
+        "secondary": [
+          "biceps",
+          "forearms",
+          "rear-delts",
+          "upper-back"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "pull-up",
+      "regions": [
+        "back"
+      ],
+      "name": "Archer Pull-Up",
+      "aliases": [],
+      "steps": [
+        "Hang from a pull-up bar using a wide overhand grip with straight arms and legs steady beneath you.",
+        "Brace your core and set your shoulder blades down before pulling.",
+        "Pull your chest up toward one hand while straightening the opposite arm out to the side along the bar.",
+        "Lower slowly back to a centered straight-arm hang, then pull toward the other hand, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Keep your legs quiet to avoid swinging or kipping into the pull.",
+        "Guide the assisting arm smoothly straight rather than letting that shoulder collapse."
+      ],
+      "media": "media/archer-pull-up.gif"
+    },
+    {
+      "id": "assisted-neutral-grip-pull-up",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-pull",
+      "laterality": "bilateral",
+      "equipment": [
+        "machine"
+      ],
+      "muscles": {
+        "primary": [
+          "lats"
+        ],
+        "secondary": [
+          "biceps",
+          "forearms",
+          "upper-back"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "pull-up",
+      "regions": [
+        "back"
+      ],
+      "name": "Assisted Neutral-Grip Pull-Up",
+      "aliases": [],
+      "steps": [
+        "Set the counterweight on an assisted pull-up machine, grip the parallel handles with palms facing each other, and kneel carefully on the pad.",
+        "Start from straight arms with your shoulder blades engaged slightly down and core braced.",
+        "Drive your elbows smoothly downward beside your ribs to lift your chest between the handles.",
+        "Lower slowly back to full arm extension while controlling the pad all the way down."
+      ],
+      "tips": [
+        "Keep your ribs tucked down to limit body swinging.",
+        "Avoid shrugging your shoulders up toward your ears as you reach the top."
+      ],
+      "media": "media/assisted-neutral-grip-pull-up.gif"
+    },
+    {
+      "id": "alternating-lat-pulldown",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-pull",
+      "laterality": "alternating",
+      "equipment": [
+        "cable-machine"
+      ],
+      "muscles": {
+        "primary": [
+          "lats"
+        ],
+        "secondary": [
+          "biceps",
+          "forearms",
+          "upper-back"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "lat-pulldown",
+      "regions": [
+        "back"
+      ],
+      "name": "Alternating Lat Pulldown",
+      "aliases": [],
+      "steps": [
+        "Sit at a cable machine beneath high pulleys with a single handle in each hand and your thighs locked snugly under the pad.",
+        "Sit tall with a slight natural lean back and let both arms extend overhead.",
+        "Pull one handle smoothly down beside your shoulder by driving that elbow toward your ribs while keeping the other arm extended.",
+        "Guide that handle slowly back overhead and pull the opposite side, alternating arms on each repetition."
+      ],
+      "tips": [
+        "Keep your torso level and avoid leaning sideways toward the pulling arm.",
+        "Depress your working shoulder blade as you start each pull rather than shrugging."
+      ],
+      "media": "media/alternating-lat-pulldown.gif"
+    },
+    {
+      "id": "behind-the-neck-lat-pulldown",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-pull",
+      "laterality": "bilateral",
+      "equipment": [
+        "cable-machine"
+      ],
+      "muscles": {
+        "primary": [
+          "lats"
+        ],
+        "secondary": [
+          "biceps",
+          "forearms",
+          "upper-back"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "lat-pulldown",
+      "regions": [
+        "back"
+      ],
+      "name": "Behind-the-Neck Lat Pulldown",
+      "aliases": [],
+      "steps": [
+        "Sit at a cable machine pulldown station with thighs locked under the pads and take a wide overhand grip on the bar.",
+        "Sit tall with your torso upright and arms fully extended overhead.",
+        "Draw your elbows down and bring the bar behind your head only as far as you can keep your neck upright.",
+        "Extend your arms slowly back overhead under full control without letting the stack bang."
+      ],
+      "tips": [
+        "Keep your neck tall and stop descending before you feel forced to poke your head forward.",
+        "Use a moderate weight and stay strictly within your comfortable shoulder mobility."
+      ],
+      "media": "media/behind-the-neck-lat-pulldown.gif"
+    },
+    {
+      "id": "band-face-pull",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-pull",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "rear-delts",
+          "upper-back"
+        ],
+        "secondary": [
+          "biceps",
+          "rotator-cuff",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "back",
+        "shoulders"
+      ],
+      "name": "Band Face Pull",
+      "aliases": [
+        "Banded Face Pull"
+      ],
+      "steps": [
+        "Anchor a band near face height, face it holding both ends, and step back until your straight arms hold tension.",
+        "Brace your core in a staggered stance with your chest upright.",
+        "Pull your hands smoothly toward your temples while spreading your elbows wide and rotating your thumbs slightly backward.",
+        "Extend your arms slowly forward to the start without letting the band yank your shoulders."
+      ],
+      "tips": [
+        "Keep your shoulders down away from your ears as your hands pass your cheeks.",
+        "Finish with your hands beside your ears rather than letting your elbows pull far ahead of your wrists."
+      ],
+      "media": "media/band-face-pull.gif"
+    },
+    {
+      "id": "cable-face-pull",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "horizontal-pull",
+      "laterality": "bilateral",
+      "equipment": [
+        "cable-machine"
+      ],
+      "muscles": {
+        "primary": [
+          "rear-delts",
+          "rotator-cuff",
+          "upper-back"
+        ],
+        "secondary": [
+          "biceps",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "back",
+        "shoulders"
+      ],
+      "name": "Cable Face Pull",
+      "aliases": [],
+      "steps": [
+        "Attach a rope to a cable set near eye level and grip one end in each hand with thumbs pointing back.",
+        "Step back into a staggered or athletic stance until the cable is taut with your arms extended forward.",
+        "Pull the rope toward your face while driving your elbows wide and rotating your hands beside your ears.",
+        "Pause briefly with your shoulder blades squeezed, then extend your arms forward under control."
+      ],
+      "tips": [
+        "Keep your head still and your wrists aligned with your forearms.",
+        "Let the rope ends separate beside your temples while keeping your ribs over your hips."
+      ],
+      "media": "media/cable-face-pull.gif"
+    },
+    {
+      "id": "band-rotational-overhead-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "alternating",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts",
+          "side-delts"
+        ],
+        "secondary": [
+          "obliques",
+          "traps",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "band-shoulder-press",
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Band Rotational Overhead Press",
+      "aliases": [],
+      "steps": [
+        "Stand on the center of a resistance band with feet shoulder-width apart and hold the ends at shoulder height.",
+        "Brace your core and drop into a shallow athletic quarter squat.",
+        "Drive smoothly up to standing while pressing one hand overhead and rotating your hips and chest toward the opposite side.",
+        "Lower your hand back to your shoulder as you return to center, then repeat pressing and rotating to the other side, alternating sides."
+      ],
+      "tips": [
+        "Allow your back foot to pivot smoothly with your hips as you rotate.",
+        "Keep your ribs controlled and avoid arching your lower back at the top of each press."
+      ],
+      "media": "media/band-rotational-overhead-press.gif"
+    },
+    {
+      "id": "barbell-close-grip-overhead-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts",
+          "triceps"
+        ],
+        "secondary": [
+          "side-delts",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "barbell-overhead-press",
+      "regions": [
+        "arms",
+        "shoulders"
+      ],
+      "name": "Barbell Close-Grip Overhead Press",
+      "aliases": [],
+      "steps": [
+        "Stand tall with a barbell resting across your front shoulders, hands slightly inside shoulder width, and elbows pointing straight ahead.",
+        "Brace your abs and squeeze your glutes tightly to keep your torso stacked.",
+        "Tuck your chin slightly back and press the bar straight overhead until your arms extend fully.",
+        "Lower the bar smoothly down in front of your face back to your front shoulders."
+      ],
+      "tips": [
+        "Keep your forearms vertical directly beneath the bar as it leaves your shoulders.",
+        "Avoid arching your lower back to push the bar past sticky points."
+      ],
+      "media": "media/barbell-close-grip-overhead-press.gif"
+    },
+    {
+      "id": "band-seated-shoulder-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "bench",
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts",
+          "side-delts"
+        ],
+        "secondary": [
+          "traps",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "band-shoulder-press",
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Band Seated Shoulder Press",
+      "aliases": [],
+      "steps": [
+        "Sit tall on a bench with both feet pinning the middle of a resistance band and hold an end beside each shoulder.",
+        "Brace your abs, set your wrists straight above your elbows, and keep your chest lifted.",
+        "Press both hands straight overhead until your arms extend alongside your ears.",
+        "Lower your hands slowly back to shoulder height while resisting the band's pull."
+      ],
+      "tips": [
+        "Keep your rib cage down so your lower back does not arch as you press overhead.",
+        "Keep your elbows slightly ahead of your shoulders rather than flaring straight back."
+      ],
+      "media": "media/band-seated-shoulder-press.gif"
+    },
+    {
+      "id": "band-shoulder-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts",
+          "side-delts"
+        ],
+        "secondary": [
+          "traps",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Band Shoulder Press",
+      "aliases": [],
+      "steps": [
+        "Stand tall on the middle of a resistance band with feet hip-width apart and hold the ends just outside your shoulders.",
+        "Brace your abs and glutes tightly while stacking your wrists directly above your elbows.",
+        "Press both hands straight overhead until your arms extend smoothly beside your ears.",
+        "Lower your hands slowly back to shoulder height under steady tension."
+      ],
+      "tips": [
+        "Keep your wrists straight over your elbows throughout the press.",
+        "Avoid leaning backward or flaring your rib cage as the band reaches peak tension."
+      ],
+      "media": "media/band-shoulder-press.gif"
+    },
+    {
+      "id": "band-lateral-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "side-delts"
+        ],
+        "secondary": [
+          "front-delts",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Band Lateral Raise",
+      "aliases": [
+        "Banded Lateral Raise"
+      ],
+      "steps": [
+        "Stand tall on the center of a resistance band with feet hip-width apart and hold the ends beside your hips.",
+        "Brace your core, keep a slight fixed bend in your elbows, and relax your shoulders away from your ears.",
+        "Raise both arms smoothly out to the sides until they reach shoulder height with your palms facing down.",
+        "Lower both hands slowly back to your thighs while resisting the band's pull throughout the descent."
+      ],
+      "tips": [
+        "Lead with your elbows and stop around shoulder height to keep tension squarely on your side delts.",
+        "Avoid shrugging your traps or leaning backward to heave your arms upward."
+      ],
+      "media": "media/band-lateral-raise.gif"
+    },
+    {
+      "id": "barbell-landmine-lateral-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "unilateral",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "side-delts"
+        ],
+        "secondary": [
+          "front-delts",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Barbell Landmine Lateral Raise",
+      "aliases": [],
+      "steps": [
+        "Stand side-on to a bar secured at the far end and hold the free end in the hand farther from the anchor, across your body.",
+        "Lead with your elbow to sweep the end of the bar outward toward shoulder height.",
+        "Guide the bar down and across to the starting position.",
+        "Switch sides after finishing this side."
+      ],
+      "tips": [
+        "Keep a slight bend in your working elbow throughout the raise.",
+        "Avoid leaning away or shrugging your trap to swing the bar upward."
+      ],
+      "media": "media/barbell-landmine-lateral-raise.gif"
+    },
+    {
+      "id": "band-front-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts"
+        ],
+        "secondary": [
+          "chest"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Band Front Raise",
+      "aliases": [],
+      "steps": [
+        "Stand on the middle of the band and take one end in each hand in front of your thighs.",
+        "Raise both hands forward to about shoulder height.",
+        "Lower your hands along the same path."
+      ],
+      "tips": [
+        "Keep your torso upright and still as the band tightens.",
+        "Keep a slight bend in your elbows and stop around shoulder height."
+      ],
+      "media": "media/band-front-raise.gif"
+    },
+    {
+      "id": "barbell-front-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "front-delts"
+        ],
+        "secondary": [
+          "chest"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "shoulders"
+      ],
+      "name": "Barbell Front Raise",
+      "aliases": [],
+      "steps": [
+        "Stand with an overhand grip on the bar in front of your thighs.",
+        "Lift the bar forward to shoulder height with your elbows slightly bent.",
+        "Lower it along the same arc to your thighs."
+      ],
+      "tips": [
+        "Keep your torso tall and still instead of leaning back to swing the bar upward.",
+        "Hold a slight bend in your elbows and stop around shoulder height."
+      ],
+      "media": "media/barbell-front-raise.gif"
+    },
+    {
+      "id": "cable-hammer-curl",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "cable-machine"
+      ],
+      "muscles": {
+        "primary": [
+          "biceps",
+          "forearms"
+        ],
+        "secondary": []
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "arms"
+      ],
+      "name": "Cable Hammer Curl",
+      "aliases": [],
+      "steps": [
+        "Face a low cable rope with a rope end in each hand and your thumbs up.",
+        "Bend your elbows to draw the rope ends toward your shoulders.",
+        "Lower your hands until your arms are nearly straight."
+      ],
+      "tips": [
+        "Keep your palms facing each other throughout the curl.",
+        "Keep your elbows pinned near your sides without leaning back."
+      ],
+      "media": "media/cable-hammer-curl.gif"
+    },
+    {
+      "id": "dumbbell-alternating-hammer-curl-to-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "vertical-push",
+      "laterality": "alternating",
+      "equipment": [
+        "dumbbell"
+      ],
+      "muscles": {
+        "primary": [
+          "biceps",
+          "front-delts"
+        ],
+        "secondary": [
+          "forearms",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "arms",
+        "shoulders"
+      ],
+      "name": "Dumbbell Alternating Hammer Curl to Press",
+      "aliases": [],
+      "steps": [
+        "Stand tall with feet hip-width apart and hold a dumbbell at each side with thumbs pointing forward.",
+        "Brace your core and curl one dumbbell to your shoulder while keeping your palm facing inward.",
+        "Press that dumbbell straight overhead until your arm extends while the other arm stays at your side.",
+        "Lower the dumbbell back to your shoulder and down to your side, then alternate arms."
+      ],
+      "tips": [
+        "Keep your ribs stacked over your hips as the dumbbell passes overhead.",
+        "Avoid leaning sideways or using knee bounce to drive the weight upward."
+      ],
+      "media": "media/dumbbell-alternating-hammer-curl-to-press.gif"
+    },
+    {
+      "id": "band-bulgarian-split-squat",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "lunge",
+      "laterality": "unilateral",
+      "equipment": [
+        "bench",
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "adductors",
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "bulgarian-split-squat",
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Bulgarian Split Squat",
+      "aliases": [],
+      "steps": [
+        "Stand with a band pinned under your front foot, ends held at shoulder height, and rear foot resting on a bench.",
+        "Stand tall with your chest lifted and core braced.",
+        "Bend your front knee smoothly to lower your back knee toward the floor until your front thigh approaches parallel.",
+        "Drive firmly through your front foot to stand upright against the band, then switch legs after finishing one side."
+      ],
+      "tips": [
+        "Keep your front heel planted flat and your knee tracking straight over your toes.",
+        "Keep your torso mostly upright rather than leaning heavily back onto the bench."
+      ],
+      "media": "media/band-bulgarian-split-squat.gif"
+    },
+    {
+      "id": "band-spanish-squat",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "squat",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "quads"
+        ],
+        "secondary": [
+          "glutes"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Spanish Squat",
+      "aliases": [
+        "Spanish Squat"
+      ],
+      "steps": [
+        "Anchor a heavy resistance band at knee height, step both legs into the loop just behind your knees, and step back to pull it taut.",
+        "Stand tall with feet shoulder-width apart and lean your weight slightly back into the band's support.",
+        "Squat smoothly downward with vertical shins and an upright torso until your thighs approach parallel to the floor.",
+        "Drive firmly through your feet and squeeze your quads at the top while keeping constant tension against the band."
+      ],
+      "tips": [
+        "Keep your shins vertical and trust the heavy band to counterbalance your upright torso.",
+        "Use a thick, sturdy band anchored securely so it stays snug behind your knees throughout the set."
+      ],
+      "media": "media/band-spanish-squat.gif"
+    },
+    {
+      "id": "barbell-forward-lunge",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "lunge",
+      "laterality": "alternating",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "adductors",
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "forward-lunge",
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Forward Lunge",
+      "aliases": [
+        "Barbell Lunge"
+      ],
+      "steps": [
+        "Stand tall with your feet hip-width apart and a barbell resting securely across your upper back.",
+        "Brace your core and step one foot forward into a long stride with your torso upright.",
+        "Bend both knees smoothly to lower your back knee toward the floor until your front thigh reaches roughly parallel.",
+        "Drive firmly through your front foot to return to standing, then step forward with the opposite leg, alternating sides."
+      ],
+      "tips": [
+        "Keep your front knee tracking straight over your toes without caving inward.",
+        "Step wide enough from side to side for steady balance under the bar."
+      ],
+      "media": "media/barbell-forward-lunge.gif"
+    },
+    {
+      "id": "barbell-lateral-lunge",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "lunge",
+      "laterality": "unilateral",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "adductors",
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "lateral-lunge",
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Lateral Lunge",
+      "aliases": [],
+      "steps": [
+        "Stand with the bar across your upper back and feet beneath your hips.",
+        "Step sideways, bend the stepping knee and sit back over that hip while the other leg stays long.",
+        "Push through the bent leg to step back to center.",
+        "Switch sides after finishing this side."
+      ],
+      "tips": [
+        "Keep your stepping foot flat on the floor with your knee tracking over your toes.",
+        "Keep your chest lifted and spine neutral rather than folding forward under the bar."
+      ],
+      "media": "media/barbell-lateral-lunge.gif"
+    },
+    {
+      "id": "band-stiff-leg-deadlift",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "hamstrings"
+        ],
+        "secondary": [
+          "lower-back"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Stiff-Leg Deadlift",
+      "aliases": [],
+      "steps": [
+        "Stand on the middle of a resistance band with feet hip-width apart and grip the ends beside your thighs with straight arms.",
+        "Unlock your knees slightly, pull your shoulders back, and brace your core with a flat spine.",
+        "Hinge smoothly back at your hips until you feel a clear hamstring stretch without rounding your lower back.",
+        "Squeeze your glutes and hamstrings to drive your hips forward and stand tall against the band."
+      ],
+      "tips": [
+        "Keep your slight knee bend steady throughout the hinge rather than turning it into a squat.",
+        "Stop hinging as soon as your lower back begins to round."
+      ],
+      "media": "media/band-stiff-leg-deadlift.gif"
+    },
+    {
+      "id": "barbell-deadlift",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "hamstrings"
+        ],
+        "secondary": [
+          "forearms",
+          "lower-back",
+          "quads",
+          "traps"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Deadlift",
+      "aliases": [
+        "Conventional Deadlift",
+        "Deadlift"
+      ],
+      "steps": [
+        "Stand with feet hip-width apart and the barbell over your midfoot, then hinge and bend your knees to grip outside your shins.",
+        "Pull your chest slightly up, engage your lats to take slack out of the bar, and brace your core tightly.",
+        "Push the floor away smoothly through your feet, extending your hips and knees together until you stand tall.",
+        "Hinge back at your hips first, then bend your knees once the bar clears them to return it gently to the floor."
+      ],
+      "tips": [
+        "Keep the bar gliding close along your shins and thighs from floor to lockout.",
+        "Finish tall by squeezing your glutes without leaning backward at the top."
+      ],
+      "media": "media/barbell-deadlift.gif"
+    },
+    {
+      "id": "alternating-leg-press",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "squat",
+      "laterality": "alternating",
+      "equipment": [
+        "machine"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "adductors"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "leg-press",
+      "regions": [
+        "legs"
+      ],
+      "name": "Alternating Leg Press",
+      "aliases": [],
+      "steps": [
+        "Sit with your back and hips pressed firmly against the pad of an independent-leg press machine and plant one foot on each platform.",
+        "Brace your core and keep both knees softly unlocked as you hold the platforms in position.",
+        "Drive evenly through one foot to press that platform away until your leg is extended without locking the knee hard.",
+        "Lower that platform slowly back to the starting bend, then press with the opposite leg, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Keep your pelvis and lower back anchored against the seat pad as each knee bends.",
+        "Track each knee in line with your toes rather than letting it cave inward."
+      ],
+      "media": "media/alternating-leg-press.gif"
+    },
+    {
+      "id": "leg-press-calf-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "bilateral",
+      "equipment": [
+        "machine"
+      ],
+      "muscles": {
+        "primary": [
+          "calves"
+        ],
+        "secondary": []
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Leg Press Calf Raise",
+      "aliases": [
+        "Leg Press Calf Press",
+        "Sled Calf Raise"
+      ],
+      "steps": [
+        "Set the safety stops and sit with your hips supported and the balls of your feet secure on the footplate, heels clear.",
+        "Support the sled with your legs nearly straight and keep your knees slightly bent.",
+        "Lower your heels gradually until you feel a comfortable calf stretch without losing contact through your forefeet.",
+        "Press through the balls of your feet to raise your heels, then lower them under control and secure the sled to finish."
+      ],
+      "tips": [
+        "Keep your knees stationary with a very slight bend so your quads do not assist the lift.",
+        "Keep your feet securely planted on the bottom edge so they cannot slip off the sled."
+      ],
+      "media": "media/leg-press-calf-raise.gif"
+    },
+    {
+      "id": "band-single-leg-calf-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "unilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "calves"
+        ],
+        "secondary": []
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "band-standing-calf-raise",
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Single-Leg Calf Raise",
+      "aliases": [],
+      "steps": [
+        "Pin a resistance band under the ball of one foot, hold its ends at shoulder height, and lift your free foot.",
+        "Keep your standing knee straight with a tiny unlock and brace your core.",
+        "Press firmly through the ball of your standing foot to raise your heel as high as possible against the band.",
+        "Lower your heel slowly back to the floor, then switch sides after completing one leg."
+      ],
+      "tips": [
+        "Push evenly through the ball of your foot without rolling onto your outer ankle.",
+        "Pause briefly at the top rather than bouncing rapidly off the floor."
+      ],
+      "media": "media/band-single-leg-calf-raise.gif"
+    },
+    {
+      "id": "band-single-leg-reverse-calf-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "laterality": "unilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "shins"
+        ],
+        "secondary": []
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Single-Leg Reverse Calf Raise",
+      "aliases": [
+        "Single-Leg Banded Tibialis Raise"
+      ],
+      "steps": [
+        "Sit on the floor facing a low band anchor with one leg extended straight and the band looped securely across the top of that forefoot.",
+        "Slide back slightly until the band pulls your toes gently forward into light tension.",
+        "Keep your heel resting on the floor and pull your toes smoothly back toward your shin against the band.",
+        "Point your foot slowly back toward the anchor, then switch legs after finishing one side."
+      ],
+      "tips": [
+        "Keep your kneecap pointing straight upward rather than rotating your whole leg.",
+        "Move strictly through your ankle joint to isolate the front of your shin."
+      ],
+      "media": "media/band-single-leg-reverse-calf-raise.gif"
+    },
+    {
+      "id": "band-glute-bridge",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "abductors",
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "glute-bridge",
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Glute Bridge",
+      "aliases": [],
+      "steps": [
+        "Lie on your back on the floor with a resistance band looped just above your knees, knees bent, and feet planted hip-width apart.",
+        "Brace your abs and press your knees gently outward against the band.",
+        "Drive through your heels to raise your hips until your body forms a straight line from shoulders to knees.",
+        "Squeeze your glutes briefly at the top, then lower your hips slowly back to the floor."
+      ],
+      "tips": [
+        "Keep your knees aligned with your middle toes rather than letting the band pull them inward.",
+        "Keep your ribs tucked down so you do not overarch your lower back at the top."
+      ],
+      "media": "media/band-glute-bridge.gif"
+    },
+    {
+      "id": "barbell-feet-elevated-glute-bridge",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell",
+        "box"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "glute-bridge",
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Feet-Elevated Glute Bridge",
+      "aliases": [],
+      "steps": [
+        "Lie on your back facing a sturdy box, plant both heels firmly on top of the box, and balance a barbell across your hip creases.",
+        "Hold the bar steady with both hands, tuck your ribs down, and brace your abs.",
+        "Drive through your heels to raise your hips until your body forms a straight line from shoulders to knees.",
+        "Squeeze your glutes briefly at the top, then lower your hips slowly back to the floor."
+      ],
+      "tips": [
+        "Finish by squeezing your glutes tightly without arching your lower back past neutral.",
+        "Place a folded towel beneath the barbell if the bar feels uncomfortable across your hips."
+      ],
+      "media": "media/barbell-feet-elevated-glute-bridge.gif"
+    },
+    {
+      "id": "band-kneeling-hip-thrust",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "abs",
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Band Kneeling Hip Thrust",
+      "aliases": [],
+      "steps": [
+        "Kneel with your knees hip-width apart and a loop band just above them.",
+        "Press gently outward against the band and fold at the hips to sit back toward your heels.",
+        "Drive your hips forward until your torso and thighs line up over your knees.",
+        "Bend at the hips to return while keeping the band taut."
+      ],
+      "tips": [
+        "Keep your ribs stacked over your pelvis at the top instead of arching your lower back.",
+        "Keep your knees over the same spots on the floor as your hips move."
+      ],
+      "media": "media/band-kneeling-hip-thrust.gif"
+    },
+    {
+      "id": "barbell-hip-thrust",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "hinge",
+      "laterality": "bilateral",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "muscles": {
+        "primary": [
+          "glutes"
+        ],
+        "secondary": [
+          "hamstrings"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Hip Thrust",
+      "aliases": [
+        "Hip Thrust"
+      ],
+      "steps": [
+        "Sit on the floor with your upper back braced across a flat bench, feet planted hip-width apart, and a barbell centered over your hip creases.",
+        "Hold the bar steady with both hands, tuck your chin slightly, and brace your core tightly.",
+        "Drive through your heels to raise your hips until your torso and thighs form a horizontal line with shins vertical.",
+        "Squeeze your glutes firmly at the top, then hinge at your hips to lower your pelvis smoothly back down."
+      ],
+      "tips": [
+        "Keep your ribs tucked down so you extend cleanly through your glutes without arching your lower back.",
+        "Use a folded towel beneath the bar if it presses uncomfortably into your hips."
+      ],
+      "media": "media/barbell-hip-thrust.gif"
+    },
+    {
+      "id": "bear-plank",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "anti-extension",
+      "laterality": "bilateral",
+      "equipment": [],
+      "muscles": {
+        "primary": [
+          "abs"
+        ],
+        "secondary": [
+          "front-delts",
+          "quads",
+          "serratus"
+        ]
+      },
+      "metrics": [
+        "duration"
+      ],
+      "variantOf": "plank",
+      "regions": [
+        "core"
+      ],
+      "name": "Bear Plank",
+      "aliases": [
+        "Quadruped Hover",
+        "Bear Crawl Hold"
+      ],
+      "steps": [
+        "Start on all fours with your hands directly beneath your shoulders, knees directly beneath your hips, and toes tucked under.",
+        "Press your hands firmly into the floor, brace your core, and keep your spine long and neutral.",
+        "Lift your knees just clear of the floor, keeping your shins parallel to it.",
+        "Hold steadily while breathing smoothly for the target duration, then lower your knees gently to finish."
+      ],
+      "tips": [
+        "Keep your knees hovering just above the floor rather than hiking your hips upward.",
+        "Push the floor away through your hands so your upper back stays broad and stable."
+      ],
+      "media": "media/bear-plank.gif"
+    },
+    {
+      "id": "bosu-ball-plank",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "anti-extension",
+      "laterality": "bilateral",
+      "equipment": [
+        "bosu-ball"
+      ],
+      "muscles": {
+        "primary": [
+          "abs"
+        ],
+        "secondary": [
+          "front-delts",
+          "glutes",
+          "obliques"
+        ]
+      },
+      "metrics": [
+        "duration"
+      ],
+      "variantOf": "plank",
+      "regions": [
+        "core"
+      ],
+      "name": "BOSU Ball Plank",
+      "aliases": [
+        "BOSU Plank"
+      ],
+      "steps": [
+        "Place a BOSU ball dome-side down on the floor and grip the outer rim of the flat platform with both hands shoulder-width apart.",
+        "Step your feet back into a high plank so your shoulders stack directly over your wrists and your body forms a straight line.",
+        "Brace your abs and glutes firmly while making tiny constant adjustments to keep the platform level.",
+        "Hold this level plank steadily for the target duration before stepping safely off the platform."
+      ],
+      "tips": [
+        "Keep the platform flat and parallel to the floor rather than letting one side dip downward.",
+        "Press actively through your hands and keep your hips aligned with your shoulders."
+      ],
+      "media": "media/bosu-ball-plank.gif"
+    },
+    {
+      "id": "band-bicycle-crunch",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "trunk-rotation",
+      "laterality": "alternating",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "abs",
+          "obliques"
+        ],
+        "secondary": [
+          "hip-flexors"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "bicycle-crunch",
+      "regions": [
+        "core"
+      ],
+      "name": "Band Bicycle Crunch",
+      "aliases": [],
+      "steps": [
+        "Lie on your back with a band looped around both feet, knees over hips, and fingertips behind your ears.",
+        "Lift your shoulder blades off the floor and brace your abs firmly.",
+        "Extend your right leg as you turn your right shoulder toward your bent left knee.",
+        "Return smoothly through center and repeat on the other side, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Rotate through your rib cage rather than pulling your head forward with your hands.",
+        "Keep the band looped around your midfoot arches so it cannot slip off your toes."
+      ],
+      "media": "media/band-bicycle-crunch.gif"
+    },
+    {
+      "id": "band-kneeling-rotational-crunch",
+      "category": "strength",
+      "mechanic": "isolation",
+      "pattern": "trunk-rotation",
+      "laterality": "alternating",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "obliques"
+        ],
+        "secondary": [
+          "abs"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "core"
+      ],
+      "name": "Band Kneeling Rotational Crunch",
+      "aliases": [],
+      "steps": [
+        "Anchor a resistance band overhead, kneel beneath it with hips tall, and hold the ends beside your temples.",
+        "Brace your core and keep your hips stacked steadily over your knees.",
+        "Curl your rib cage downward while rotating one shoulder smoothly toward your opposite knee against the band.",
+        "Uncurl back to upright and rotate toward the other knee next, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Hold the band ends fixed beside your temples so your abs rather than your arms do the work.",
+        "Keep your hips still instead of sitting back toward your heels during the crunch."
+      ],
+      "media": "media/band-kneeling-rotational-crunch.gif"
+    },
+    {
+      "id": "band-lying-leg-raise",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "trunk-flexion",
+      "laterality": "bilateral",
+      "equipment": [
+        "resistance-band"
+      ],
+      "muscles": {
+        "primary": [
+          "abs"
+        ],
+        "secondary": [
+          "hip-flexors"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "lying-leg-raise",
+      "regions": [
+        "core"
+      ],
+      "name": "Band Lying Leg Raise",
+      "aliases": [],
+      "steps": [
+        "Lie on your back with the band looped around both forefeet and an end held beside each hip.",
+        "Press your hands against the floor and brace your abdomen with your legs extended.",
+        "Lift both legs together toward the ceiling while keeping your pelvis steady.",
+        "Lower your heels toward the floor without letting your lower back arch."
+      ],
+      "tips": [
+        "Keep the band across the arches of your feet so it stays clear of your toes.",
+        "Shorten the descent or soften your knees if you lose control of your pelvis."
+      ],
+      "media": "media/band-lying-leg-raise.gif"
+    },
+    {
+      "id": "barbell-seated-alternating-leg-raise",
+      "category": "strength",
+      "mechanic": "isolation",
+      "pattern": "trunk-flexion",
+      "laterality": "alternating",
+      "equipment": [
+        "barbell",
+        "bench"
+      ],
+      "muscles": {
+        "primary": [
+          "hip-flexors"
+        ],
+        "secondary": [
+          "abs",
+          "quads"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "seated-leg-raise",
+      "regions": [
+        "legs"
+      ],
+      "name": "Barbell Seated Alternating Leg Raise",
+      "aliases": [],
+      "steps": [
+        "Sit near the front edge of a bench with your legs extended forward and press a light barbell overhead in a wide, balanced grip.",
+        "Brace your abs firmly and keep your spine tall with locked arms directly above your shoulders.",
+        "Lift one straight leg smoothly upward from your hip while keeping your torso still and the bar steady.",
+        "Lower that leg slowly back down, then raise the opposite leg, alternating sides on each repetition."
+      ],
+      "tips": [
+        "Keep your elbows locked and avoid leaning backward as each leg rises.",
+        "Use a light load so you can hold the bar steadily centered above your shoulders."
+      ],
+      "media": "media/barbell-seated-alternating-leg-raise.gif"
+    },
+    {
+      "id": "cable-stability-ball-russian-twist",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "trunk-rotation",
+      "laterality": "unilateral",
+      "equipment": [
+        "cable-machine",
+        "stability-ball"
+      ],
+      "muscles": {
+        "primary": [
+          "obliques"
+        ],
+        "secondary": [
+          "abs"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "russian-twist",
+      "regions": [
+        "core"
+      ],
+      "name": "Cable Stability Ball Russian Twist",
+      "aliases": [],
+      "steps": [
+        "Rest your shoulders on a stability ball beside a chest-height pulley with your feet wide and the handle in both hands above your chest.",
+        "Turn your chest away from the pulley and roll onto the back of your far shoulder as your hands travel with your torso.",
+        "Guide your shoulders back across the ball.",
+        "Switch sides and repeat the movement."
+      ],
+      "tips": [
+        "Keep your arms long and your hips lifted.",
+        "Brace your core and roll smoothly across your upper back without dropping your hips."
+      ],
+      "media": "media/cable-stability-ball-russian-twist.gif"
+    },
+    {
+      "id": "medicine-ball-russian-twist",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "trunk-rotation",
+      "laterality": "alternating",
+      "equipment": [
+        "medicine-ball"
+      ],
+      "muscles": {
+        "primary": [
+          "obliques"
+        ],
+        "secondary": [
+          "abs"
+        ]
+      },
+      "metrics": [
+        "weight",
+        "reps"
+      ],
+      "variantOf": "russian-twist",
+      "regions": [
+        "core"
+      ],
+      "name": "Medicine Ball Russian Twist",
+      "aliases": [
+        "Med Ball Russian Twist"
+      ],
+      "steps": [
+        "Sit with your knees bent and heels on the floor, holding a medicine ball against your chest.",
+        "Lean back from your hips and brace your abdomen to hold that trunk angle.",
+        "Rotate your torso and shoulders smoothly to one side to bring the medicine ball toward the floor beside your hip.",
+        "Twist back through center toward the opposite hip, continuing to alternate sides on each repetition."
+      ],
+      "tips": [
+        "Turn your chest and shoulders with the ball rather than simply moving your arms side to side.",
+        "Keep your heels grounded if lifting your feet causes your lower back to round."
+      ],
+      "media": "media/medicine-ball-russian-twist.gif"
+    },
+    {
+      "id": "ab-wheel-rollout",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "anti-extension",
+      "laterality": "bilateral",
+      "equipment": [
+        "ab-wheel"
+      ],
+      "muscles": {
+        "primary": [
+          "abs"
+        ],
+        "secondary": [
+          "lats",
+          "obliques",
+          "serratus"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "regions": [
+        "core"
+      ],
+      "name": "Ab Wheel Rollout",
+      "aliases": [
+        "Ab Roller Rollout"
+      ],
+      "steps": [
+        "Kneel on the floor holding the ab wheel handles directly beneath your shoulders with straight arms.",
+        "Tuck your pelvis slightly, brace your abs tightly, and squeeze your glutes to lock your spine neutral.",
+        "Roll the wheel slowly forward while letting your hips and shoulders move together as far as you can hold a flat lower back.",
+        "Press downward through the handles and contract your abs and lats to pull the wheel smoothly back beneath your shoulders."
+      ],
+      "tips": [
+        "Stop the rollout immediately before your lower back begins to arch or sag.",
+        "Keep your arms straight throughout rather than bending your elbows to assist the return."
+      ],
+      "media": "media/ab-wheel-rollout.gif"
+    },
+    {
+      "id": "ab-wheel-standing-rollout",
+      "category": "strength",
+      "mechanic": "compound",
+      "pattern": "anti-extension",
+      "laterality": "bilateral",
+      "equipment": [
+        "ab-wheel"
+      ],
+      "muscles": {
+        "primary": [
+          "abs"
+        ],
+        "secondary": [
+          "lats",
+          "obliques",
+          "serratus"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "ab-wheel-rollout",
+      "regions": [
+        "core"
+      ],
+      "name": "Ab Wheel Standing Rollout",
+      "aliases": [],
+      "steps": [
+        "Stand with your feet shoulder-width apart and hinge at your hips to grip the ab wheel handles on the floor.",
+        "Brace your abs and glutes tightly with straight arms before starting the movement.",
+        "Roll the wheel smoothly forward along the floor until your torso and legs extend near a straight horizontal line.",
+        "Press firmly down into the handles and engage your abs and lats to draw the wheel back toward your feet."
+      ],
+      "tips": [
+        "Shorten the rollout distance if your lower back starts to sag or your pelvis loses control.",
+        "Keep your elbows straight and shoulders strong rather than collapsing toward the floor at full extension."
+      ],
+      "media": "media/ab-wheel-standing-rollout.gif"
+    },
+    {
+      "id": "burpee-box-jump",
+      "category": "cardio",
+      "laterality": "bilateral",
+      "equipment": [
+        "box"
+      ],
+      "muscles": {
+        "primary": [
+          "chest",
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "calves",
+          "front-delts",
+          "hamstrings",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "burpee",
+      "regions": [
+        "chest",
+        "legs"
+      ],
+      "name": "Burpee Box Jump",
+      "aliases": [],
+      "steps": [
+        "Face a stable box with feet shoulder-width apart and enough clear space to lower your chest to the floor.",
+        "Drop down into a burpee by placing your hands on the floor, kicking back to lower your chest down, and snapping your feet back forward.",
+        "Rise smoothly out of the crouch, swing your arms, and leap explosively with both feet onto the center of the box.",
+        "Land softly with bent knees, stand tall on top, and step down carefully one foot at a time into the next repetition."
+      ],
+      "tips": [
+        "Step down carefully between repetitions instead of jumping backward off the box under fatigue.",
+        "Land softly with both whole feet planted firmly on top of the box before extending your hips."
+      ],
+      "media": "media/burpee-box-jump.gif"
+    },
+    {
+      "id": "burpee-broad-jump",
+      "category": "cardio",
+      "laterality": "bilateral",
+      "equipment": [],
+      "muscles": {
+        "primary": [
+          "chest",
+          "glutes",
+          "quads"
+        ],
+        "secondary": [
+          "calves",
+          "front-delts",
+          "hamstrings",
+          "triceps"
+        ]
+      },
+      "metrics": [
+        "reps"
+      ],
+      "variantOf": "burpee",
+      "regions": [
+        "chest",
+        "legs"
+      ],
+      "name": "Burpee Broad Jump",
+      "aliases": [
+        "Broad Jump Burpee"
+      ],
+      "steps": [
+        "Stand at the start of an open lane with feet shoulder-width apart and room to leap forward.",
+        "Drop down into a burpee, touch your chest cleanly to the floor, and press back up as your feet jump forward beneath you.",
+        "Swing your arms forward and leap explosively with both feet as far ahead as you can comfortably control.",
+        "Land softly with bent knees and flat feet, then drop straight into your next burpee forward down the lane."
+      ],
+      "tips": [
+        "Absorb every landing smoothly through your hips and knees rather than landing stiff-legged.",
+        "Pace your jump length steadily so you maintain clean form across longer distances."
+      ],
+      "media": "media/burpee-broad-jump.gif"
+    }
+  ]
+}

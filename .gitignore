@@ -16,3 +16,8 @@ htmlcov/
 
 .vscode/
 .idea/
+frontend/node_modules/
+frontend/dist/
+.venv/
+*.db
+__pycache__/

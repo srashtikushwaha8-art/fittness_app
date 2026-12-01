@@ -19,10 +19,11 @@ MESSAGES = {
 }
 
 
-def error_response(status_code: int, *, fields: list[dict[str, str]] | None = None,
+def error_response(status_code: int, *, message: str | None = None,
+                   fields: list[dict[str, str]] | None = None,
                    reference: str | None = None, headers: dict[str, str] | None = None) -> JSONResponse:
-    code, message = MESSAGES.get(status_code, ("server_error", "An unexpected error occurred."))
-    payload: dict[str, Any] = {"code": code, "message": message}
+    code, default_msg = MESSAGES.get(status_code, ("server_error", "An unexpected error occurred."))
+    payload: dict[str, Any] = {"code": code, "message": message or default_msg}
     if fields is not None:
         payload["fields"] = fields
     if status_code == 500:
@@ -32,7 +33,8 @@ def error_response(status_code: int, *, fields: list[dict[str, str]] | None = No
 
 async def http_exception_handler(request: Request, exc: StarletteHTTPException) -> JSONResponse:
     status = exc.status_code if exc.status_code in MESSAGES else 500
-    return error_response(status, headers=exc.headers)
+    msg = exc.detail if isinstance(exc.detail, str) and exc.detail else None
+    return error_response(status, message=msg, headers=exc.headers)
 
 
 async def validation_exception_handler(request: Request, exc: RequestValidationError) -> JSONResponse:

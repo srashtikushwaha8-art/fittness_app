@@ -12,6 +12,7 @@ class User(Base):
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
 
     email: Mapped[str] = mapped_column(String(254), unique=True, nullable=False)
+    phone: Mapped[str | None] = mapped_column(String(24), unique=True, nullable=True)
     name: Mapped[str] = mapped_column(String(80), nullable=False)
     password_hash: Mapped[str] = mapped_column(String(255), nullable=False)
 

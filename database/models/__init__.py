@@ -1,4 +1,5 @@
 from database.models.audit_log import AuditLog
+from database.models.cv_workout_session import CvWorkoutSession
 from database.models.exercise_record import ExerciseRecord
 from database.models.food_item import FoodItem
 from database.models.nutrition_record import NutritionRecord
@@ -17,6 +18,7 @@ __all__ = [
     "NutritionRecord",
     "ProgressRecord",
     "ExerciseRecord",
+    "CvWorkoutSession",
     "WellnessScreening",
     "Recommendation",
     "AuditLog",

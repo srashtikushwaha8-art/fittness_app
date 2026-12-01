@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FAF7F4" />
+    <title>Srashti — Links</title>
+    <meta
+      name="description"
+      content="Srashti — Designer, storyteller & mindful creator. All links in one calm place."
+    />
+
+    <!-- Elegant editorial serif + clean sans-serif -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Subtle scroll progress hairline -->
+    <div class="scroll-progress" aria-hidden="true">
+      <div class="scroll-progress__bar" id="scrollProgress"></div>
+    </div>
+
+    <!-- Soft ambient pastel backdrop -->
+    <div class="ambient" aria-hidden="true">
+      <span class="ambient__orb ambient__orb--one" data-parallax="0.06"></span>
+      <span class="ambient__orb ambient__orb--two" data-parallax="-0.05"></span>
+      <span class="ambient__orb ambient__orb--three" data-parallax="0.04"></span>
+    </div>
+
+    <main class="page">
+      <!-- Header / Profile -->
+      <header class="profile reveal" data-reveal>
+        <div class="profile__top">
+          <div class="profile__avatar-wrap" id="avatarWrap"></div>
+          <div class="profile__status" id="statusPill"></div>
+        </div>
+
+        <div class="profile__identity">
+          <h1 class="profile__name" id="profileName">Srashti</h1>
+          <div class="profile__meta">
+            <span class="profile__handle" id="profileHandle"></span>
+            <span class="profile__dot" aria-hidden="true">·</span>
+            <span class="profile__location" id="profileLocation"></span>
+          </div>
+        </div>
+
+        <p class="profile__bio" id="profileBio"></p>
+
+        <!-- Social Icons -->
+        <nav class="socials" id="socialsNav" aria-label="Social profiles"></nav>
+      </header>
+
+      <!-- Featured Highlight Card -->
+      <section id="featuredMount" aria-label="Featured"></section>
+
+      <!-- Link Sections -->
+      <div class="sections" id="sectionsMount"></div>
+
+      <!-- Footer -->
+      <footer class="footer reveal" data-reveal id="footerMount"></footer>
+    </main>
+
+    <!-- Editable content config (edit this file to change any text, links, or colours) -->
+    <script src="./content.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

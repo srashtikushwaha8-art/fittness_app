@@ -12,6 +12,17 @@ from backend.core.errors import (
     validation_exception_handler,
 )
 from backend.core.logging import log_request
+from backend.routes.ai import router as ai_router
+from backend.routes.auth import router as auth_router
+from backend.routes.diet_system import router as diet_system_router
+from backend.routes.exercises import router as exercises_router
+from backend.routes.fitness import router as fitness_router
+from backend.routes.nutrition import router as nutrition_router
+from backend.routes.otp import router as otp_router
+from backend.routes.posture import router as posture_router
+from backend.routes.profile import router as profile_router
+from backend.routes.supplements import router as supplements_router
+from backend.routes.tracker import router as tracker_router
 from fastapi.exceptions import RequestValidationError
 
 
@@ -53,6 +64,28 @@ async def health():
     return {"status": "ok"}
 
 
+app.include_router(auth_router)
+app.include_router(profile_router)
+app.include_router(nutrition_router)
+app.include_router(fitness_router)
+app.include_router(posture_router)
+app.include_router(ai_router)
+app.include_router(otp_router)
+app.include_router(tracker_router)
+app.include_router(exercises_router)
+app.include_router(diet_system_router)
+app.include_router(supplements_router)
+
+# Mount exercise GIF media directory
+media_dir = Path(__file__).resolve().parent / "media"
+if media_dir.exists():
+    app.mount("/media", StaticFiles(directory=media_dir), name="media")
+
+
 # Keep this mount last so frontend paths cannot shadow API routes.
-frontend_dir = Path(__file__).resolve().parent.parent / "frontend"
-app.mount("/", StaticFiles(directory=frontend_dir, html=True), name="frontend")
+frontend_root = Path(__file__).resolve().parent.parent / "frontend"
+frontend_dist = frontend_root / "dist"
+if (frontend_root / "js").exists():
+    app.mount("/js", StaticFiles(directory=frontend_root / "js"), name="legacy-js")
+static_dir = frontend_dist if frontend_dist.exists() else frontend_root
+app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")

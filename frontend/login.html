@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Login - FitWise</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <main id="main-content" class="auth-shell stack">
+    <header class="stack" style="text-align: center;">
+      <a href="/preview.html" class="site-brand" style="font-size: 2rem;">FitWise</a>
+      <h1>Welcome <span class="heading-bold">back</span>.</h1>
+      <p class="muted">Log in to track your workouts, meals, and daily wellness.</p>
+    </header>
+
+    <div class="card card--glow stack">
+      <div id="auth-alert" class="alert alert--error" role="alert" aria-live="polite"></div>
+
+      <form id="login-form" class="stack" novalidate>
+        <div class="form-field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password">
+        </div>
+
+        <button id="submit-btn" class="btn btn--primary" type="submit" style="width: 100%;">
+          <span>Log In</span>
+        </button>
+      </form>
+
+      <div style="text-align: center; font-size: 0.95rem;" class="muted">
+        Don't have an account? <a href="/register.html">Sign up</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { apiRequest } from "/js/services/api.js";
+
+    const form = document.getElementById("login-form");
+    const alertBox = document.getElementById("auth-alert");
+    const submitBtn = document.getElementById("submit-btn");
+
+    function showAlert(message, isError = true) {
+      alertBox.textContent = message;
+      alertBox.className = `alert alert--visible ${isError ? "alert--error" : "alert--success"}`;
+    }
+
+    function clearAlert() {
+      alertBox.textContent = "";
+      alertBox.className = "alert";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearAlert();
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!email || !password) {
+        showAlert("Please enter both email and password.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.firstElementChild.textContent = "Logging in...";
+
+      try {
+        const data = await apiRequest("/api/auth/login", {
+          method: "POST",
+          body: JSON.stringify({ email, password }),
+        });
+
+        showAlert("Login successful! Redirecting...", false);
+        const params = new URLSearchParams(window.location.search);
+        const returnUrl = params.get("return");
+
+        setTimeout(() => {
+          if (returnUrl && returnUrl.startsWith("/")) {
+            window.location.href = returnUrl;
+          } else if (!data.has_profile) {
+            window.location.href = "/profile.html";
+          } else {
+            window.location.href = "/dashboard.html";
+          }
+        }, 500);
+      } catch (err) {
+        showAlert(err.message || "Email or password is incorrect.");
+        submitBtn.disabled = false;
+        submitBtn.firstElementChild.textContent = "Log In";
+      }
+    });
+  </script>
+</body>
+</html>
+

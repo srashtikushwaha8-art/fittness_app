@@ -1,0 +1,132 @@
+{
+  "barbell-bench-press": {
+    "name": "Barbell Bench Press (Bench par bar dabana)",
+    "level": "advanced",
+    "steps": [
+      "Bench par seedha let jao aur aankhein bar ke bilkul neeche rakho.",
+      "Bar ko shoulder-width se thoda chauda pakdo aur seene ke beech tak dheere neeche laao.",
+      "Seene se zor lagakar bar ko upar push karo aur elbows ko control mein rakho."
+    ],
+    "tips": [
+      "Kamar ko halki si natural arch mein rakho.",
+      "Dono pair zameen par mazbooti se jame rakho."
+    ]
+  },
+  "archer-push-up": {
+    "name": "Archer Push-Up (Ek haath par zor wala push-up)",
+    "level": "advanced",
+    "steps": [
+      "High plank position mein aao aur haath shoulder-width se kaafi chauda rakho.",
+      "Ek haath seedha rakhte hue doosre haath ki taraf body ko neeche laao.",
+      "Seene aur triceps se push karke wapas beech mein aao aur side badlo."
+    ],
+    "tips": [
+      "Core tight rakho taaki kamar neeche na jhuke.",
+      "Beginners pehle regular ya incline push-up se start karein."
+    ]
+  },
+  "barbell-deadlift": {
+    "name": "Barbell Deadlift (Zameen se bar uthana)",
+    "level": "advanced",
+    "steps": [
+      "Pair hip-width par rakho aur bar ko mid-foot ke upar set karo.",
+      "Hips peeche bhejkar bar ko pakdo, peeth bilkul seedhi aur chest up rakho.",
+      "Pairon se zameen ko push karte hue bar ko seedha upar uthao."
+    ],
+    "tips": [
+      "Lower back ko kabhi round mat hone do.",
+      "Bar ko poore lift mein shins aur thighs ke paas rakho."
+    ]
+  },
+  "barbell-hip-thrust": {
+    "name": "Barbell Hip Thrust (Glutes ke liye hip lift)",
+    "level": "beginner",
+    "steps": [
+      "Upper back ko bench ke edge par tikao aur bar ko hips par pad ke saath rakho.",
+      "Ediyon (heels) se push karke hips ko upar uthao jab tak body seedhi line mein na aa jaye.",
+      "Top par glutes ko 1 second squeeze karo aur dheere neeche aao."
+    ],
+    "tips": [
+      "Thuddi (chin) ko thoda andar rakho, peeth ko hyperextend mat karo.",
+      "Knees ko 90 degree ke aas-paas rakho."
+    ]
+  },
+  "ab-wheel-rollout": {
+    "name": "Ab Wheel Rollout (Core aur abs rollout)",
+    "level": "beginner",
+    "steps": [
+      "Ghutno ke bal mat par baitho aur ab-wheel ke handles mazbooti se pakdo.",
+      "Core aur glutes tight karke wheel ko aage roll karo jab tak body control mein rahe.",
+      "Abs se kheenchkar wapas starting position mein aao."
+    ],
+    "tips": [
+      "Kamar ko neeche jhukne mat do.",
+      "Shuruat mein chhote range of motion se practice karo."
+    ]
+  },
+  "bear-plank": {
+    "name": "Bear Plank (Ghutne uthakar core hold)",
+    "level": "beginner",
+    "steps": [
+      "Haath shoulders ke neeche aur ghutne hips ke neeche rakho.",
+      "Ghutno ko zameen se sirf 1-2 inch upar uthao aur peeth seedhi rakho.",
+      "Core tight rakhkar saans normal lete hue hold karo."
+    ],
+    "tips": [
+      "Hips ko upar mat uthao, tabletop position banaye rakho.",
+      "Nazar neeche mat ki taraf rakho."
+    ]
+  },
+  "cable-face-pull": {
+    "name": "Cable Face Pull (Rear delts aur posture ke liye)",
+    "level": "beginner",
+    "steps": [
+      "Rope attachment ko upper-chest height par set karo aur dono haath se pakdo.",
+      "Elbows ko upar aur peeche rakhte hue rope ko apne chehre ki taraf kheencho.",
+      "Shoulder blades ko peeche squeeze karo aur dheere wapas jaane do."
+    ],
+    "tips": [
+      "Halka weight rakho aur form par dhyan do.",
+      "Kamar se peeche jhukne se bacho."
+    ]
+  },
+  "cable-hammer-curl": {
+    "name": "Cable Hammer Curl (Biceps aur forearm curl)",
+    "level": "beginner",
+    "steps": [
+      "Low pulley par rope pakdo, haath neutral grip (angutha upar) mein rakho.",
+      "Elbows ko kamar ke paas fix rakhkar rope ko upar curl karo.",
+      "Top par biceps squeeze karo aur control ke saath neeche laao."
+    ],
+    "tips": [
+      "Shoulders ko hilaane ya jhatka dene se bacho.",
+      "Har rep mein poora range of motion rakho."
+    ]
+  },
+  "band-bulgarian-split-squat": {
+    "name": "Band Bulgarian Split Squat (Single-leg squat)",
+    "level": "beginner",
+    "steps": [
+      "Ek pair peeche bench par rakho aur aage wale pair ke neeche band dabao.",
+      "Aage wale ghutne ko modkar seedha neeche jao jab tak thigh parallel na ho.",
+      "Aage wale pair ki edi se push karke wapas upar aao."
+    ],
+    "tips": [
+      "Torso ko halka sa aage jhukakar balance banaye rakho.",
+      "Aage wala ghutna andar ki taraf mat girne do."
+    ]
+  },
+  "burpee-box-jump": {
+    "name": "Burpee Box Jump (Full-body cardio aur power)",
+    "level": "advanced",
+    "steps": [
+      "Box ke saamne khade hokar neeche jaao aur ek clean push-up/burpee karo.",
+      "Dono pair haathon ke paas laakar seedha box par jump karo.",
+      "Box par poora khade hokar step down karo aur agla rep shuru karo."
+    ],
+    "tips": [
+      "Landing soft rakho taaki ghutno par jhatka na lage.",
+      "Apne level ke hisab se box ki height chuno."
+    ]
+  }
+}

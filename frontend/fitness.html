@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Fitness Plan - FitWise</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/nav.js"></script>
+</head>
+<body>
+  <div id="site-header"></div>
+
+  <main id="main-content" class="preview-shell stack" tabindex="-1">
+    <header class="stack">
+      <p class="eyebrow">Smart Training Routine</p>
+      <h1>Your Goal-Based <span class="heading-bold">Fitness Plan</span>.</h1>
+      <p class="muted">Structured home and gym workout splits designed with built-in rest periods to prevent injury and maximize progress.</p>
+      <div id="plan-badges" class="cluster" style="margin-top: var(--space-2);"></div>
+    </header>
+
+    <div id="status-alert" class="alert" role="alert" aria-live="polite"></div>
+
+    <div id="fitness-loading" class="card stack" style="text-align: center; padding-block: var(--space-6);">
+      <p class="muted">Loading your personalized fitness plan...</p>
+    </div>
+
+    <div id="fitness-no-profile" class="card card--glow stack" style="display: none; text-align: center; padding-block: var(--space-7);">
+      <h3>Profile Required</h3>
+      <p class="muted">To generate a custom fitness routine tailored to your experience level and health goals, please complete your profile first.</p>
+      <div style="margin-top: var(--space-4);">
+        <a href="/profile.html" class="btn btn--primary">Complete My Profile</a>
+      </div>
+    </div>
+
+    <div id="fitness-container" class="stack" style="display: none; gap: var(--space-6);">
+      <!-- Today's Workout Spotlight -->
+      <section class="card card--glow stack" aria-labelledby="today-heading">
+        <header class="cluster" style="justify-content: space-between;">
+          <div>
+            <span class="eyebrow" style="color: var(--green);">Today's Focus</span>
+            <h2 id="today-heading" style="font-size: 1.75rem; margin-top: 4px;">--</h2>
+          </div>
+          <span id="today-day-tag" class="chip chip--selected">Today</span>
+        </header>
+
+        <p id="today-reason" class="muted" style="margin: 0; font-size: 0.95rem;"></p>
+
+        <!-- Rest Day Banner -->
+        <div id="today-rest-box" class="card" style="display: none; background: var(--card2); text-align: center; padding: var(--space-5);">
+          <div style="font-size: 2rem; margin-bottom: var(--space-2);">🛌</div>
+          <h3 style="margin-bottom: var(--space-2);">Rest & Recovery Day</h3>
+          <p class="muted" style="max-width: 540px; margin: 0 auto;">Muscles rebuild and grow during rest periods. Focus on staying hydrated, hitting your protein target, and light walking or stretching.</p>
+        </div>
+
+        <!-- Active Exercise List -->
+        <div id="today-exercises-container" class="stack">
+          <div id="today-exercises-list" class="preview-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: var(--space-4);"></div>
+          
+          <div class="cluster" style="justify-content: space-between; margin-top: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--line);">
+            <span class="muted" style="font-size: 0.9rem;">Ready to check your squat and push-up form?</span>
+            <a href="/preview.html" class="btn btn--primary">
+              <span>Launch Exercise Coach</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7-Day Weekly Schedule -->
+      <section class="stack" aria-labelledby="schedule-heading">
+        <header class="stack" style="gap: var(--space-2);">
+          <h2 id="schedule-heading" style="font-size: 1.75rem;">7-Day <span class="heading-bold">Weekly Schedule</span></h2>
+          <p class="muted">Click any day below to inspect exercises and muscle group focus.</p>
+        </header>
+
+        <!-- Day Selector Pills -->
+        <div id="day-selector-pills" class="cluster" style="overflow-x: auto; padding-bottom: 4px;"></div>
+
+        <!-- Selected Day Details Card -->
+        <article id="selected-day-card" class="card stack">
+          <header class="cluster" style="justify-content: space-between;">
+            <h3 id="selected-day-title" style="margin: 0;">--</h3>
+            <span id="selected-day-status" class="chip">--</span>
+          </header>
+          <p id="selected-day-reason" class="muted" style="font-size: 0.95rem; margin: 0;"></p>
+          <div id="selected-day-exercises" class="preview-grid" style="grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-3);"></div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module">
+    import { apiRequest } from "/js/services/api.js";
+
+    const loadingBox = document.getElementById("fitness-loading");
+    const noProfileBox = document.getElementById("fitness-no-profile");
+    const container = document.getElementById("fitness-container");
+
+    let weeklyPlan = [];
+    let selectedDayIndex = 0;
+
+    function renderDayCard(dayData) {
+      document.getElementById("selected-day-title").textContent = `${dayData.day} &middot; ${dayData.focus}`;
+      document.getElementById("selected-day-status").textContent = dayData.is_rest ? "Rest / Recovery" : `${dayData.exercises.length} Exercises`;
+      document.getElementById("selected-day-reason").textContent = `💡 ${dayData.reason}`;
+
+      const grid = document.getElementById("selected-day-exercises");
+      grid.innerHTML = "";
+
+      if (dayData.is_rest || dayData.exercises.length === 0) {
+        const p = document.createElement("p");
+        p.className = "muted";
+        p.textContent = "Scheduled rest period for muscle tissue recovery and nervous system restoration.";
+        grid.appendChild(p);
+        return;
+      }
+
+      for (const ex of dayData.exercises) {
+        const item = document.createElement("div");
+        item.className = "card";
+        item.style.background = "var(--card2)";
+        item.style.padding = "var(--space-3)";
+
+        const head = document.createElement("div");
+        head.className = "cluster";
+        head.style.justifyContent = "space-between";
+
+        const title = document.createElement("strong");
+        title.textContent = ex.name;
+        title.style.fontSize = "1rem";
+
+        const sets = document.createElement("span");
+        sets.className = "chip";
+        sets.style.minHeight = "28px";
+        sets.style.padding = "2px 8px";
+        sets.style.fontSize = "0.8rem";
+        sets.textContent = `${ex.sets} sets &times; ${ex.reps}`;
+
+        head.appendChild(title);
+        head.appendChild(sets);
+
+        const muscle = document.createElement("small");
+        muscle.style.color = "var(--amber)";
+        muscle.style.display = "block";
+        muscle.style.marginTop = "2px";
+        muscle.textContent = `Target: ${ex.target_muscle}`;
+
+        const notes = document.createElement("p");
+        notes.className = "muted";
+        notes.style.fontSize = "0.85rem";
+        notes.style.margin = "var(--space-2) 0 0 0";
+        notes.textContent = ex.notes;
+
+        item.appendChild(head);
+        item.appendChild(muscle);
+        item.appendChild(notes);
+        grid.appendChild(item);
+      }
+    }
+
+    async function loadFitnessPlan() {
+      try {
+        const data = await apiRequest("/api/fitness-plan");
+        weeklyPlan = data.week;
+        loadingBox.style.display = "none";
+        container.style.display = "grid";
+
+        // Badges
+        const badgesContainer = document.getElementById("plan-badges");
+        badgesContainer.innerHTML = `
+          <span class="chip chip--selected">Level: ${data.level.toUpperCase()}</span>
+          <span class="chip">Goal: ${data.goal.replace('_', ' ').toUpperCase()}</span>
+          ${data.is_minor ? '<span class="chip" style="color:var(--amber);">Minor Volume Guard</span>' : ''}
+        `;
+
+        // Today's Routine
+        const today = data.today;
+        document.getElementById("today-heading").textContent = `${today.day} &middot; ${today.focus}`;
+        document.getElementById("today-reason").textContent = `💡 ${today.reason}`;
+
+        if (today.is_rest) {
+          document.getElementById("today-rest-box").style.display = "block";
+          document.getElementById("today-exercises-container").style.display = "none";
+        } else {
+          document.getElementById("today-rest-box").style.display = "none";
+          document.getElementById("today-exercises-container").style.display = "block";
+
+          const todayGrid = document.getElementById("today-exercises-list");
+          todayGrid.innerHTML = "";
+          for (const ex of today.exercises) {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.style.background = "var(--card2)";
+
+            const top = document.createElement("div");
+            top.className = "cluster";
+            top.style.justifyContent = "space-between";
+
+            const name = document.createElement("h4");
+            name.style.margin = "0";
+            name.textContent = ex.name;
+
+            const repBadge = document.createElement("span");
+            repBadge.className = "chip";
+            repBadge.textContent = `${ex.sets} sets &times; ${ex.reps}`;
+
+            top.appendChild(name);
+            top.appendChild(repBadge);
+
+            const muscle = document.createElement("small");
+            muscle.style.color = "var(--green)";
+            muscle.textContent = `🎯 ${ex.target_muscle}`;
+
+            const note = document.createElement("p");
+            note.className = "muted";
+            note.style.fontSize = "0.85rem";
+            note.style.margin = "var(--space-2) 0 0 0";
+            note.textContent = `Form: ${ex.notes}`;
+
+            card.appendChild(top);
+            card.appendChild(muscle);
+            card.appendChild(note);
+            todayGrid.appendChild(card);
+          }
+        }
+
+        // Render Day Selector Pills
+        const pillsContainer = document.getElementById("day-selector-pills");
+        pillsContainer.innerHTML = "";
+        const todayName = today.day;
+
+        weeklyPlan.forEach((dayData, idx) => {
+          const pill = document.createElement("button");
+          pill.type = "button";
+          pill.className = `chip ${dayData.day === todayName ? "chip--selected" : ""}`;
+          pill.textContent = `${dayData.day.slice(0, 3)} ${dayData.is_rest ? "(Rest)" : ""}`;
+          pill.addEventListener("click", () => {
+            pillsContainer.querySelectorAll(".chip").forEach(c => c.classList.remove("chip--selected"));
+            pill.classList.add("chip--selected");
+            renderDayCard(dayData);
+          });
+          pillsContainer.appendChild(pill);
+          if (dayData.day === todayName) {
+            selectedDayIndex = idx;
+          }
+        });
+
+        // Initialize selected day with today
+        renderDayCard(weeklyPlan[selectedDayIndex]);
+      } catch (err) {
+        loadingBox.style.display = "none";
+        if (err.status === 404) {
+          noProfileBox.style.display = "grid";
+        } else {
+          noProfileBox.style.display = "grid";
+          noProfileBox.querySelector("h3").textContent = "Unable to load plan";
+          noProfileBox.querySelector("p").textContent = err.message || "An unexpected error occurred.";
+        }
+      }
+    }
+
+    loadFitnessPlan();
+  </script>
+</body>
+</html>
+

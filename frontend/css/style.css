@@ -181,6 +181,31 @@ a:hover { color: var(--text); }
 }
 
 /* Shared FitWise navigation (Step 1.6). */
+.alert {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-input);
+  font-size: .95rem;
+  border: 1px solid var(--line);
+  display: none;
+}
+.alert--visible { display: block; }
+.alert--error {
+  background: rgba(217, 48, 37, .12);
+  border-color: rgba(217, 48, 37, .35);
+  color: var(--redt);
+}
+.alert--success {
+  background: rgba(76, 195, 138, .12);
+  border-color: rgba(76, 195, 138, .35);
+  color: var(--green);
+}
+
+.auth-shell {
+  width: min(100% - 32px, 480px);
+  margin-inline: auto;
+  padding-block: clamp(var(--space-6), 10vh, var(--space-8));
+}
+
 .site-header {
   position: sticky;
   z-index: 10;
