@@ -13,17 +13,8 @@ from database.models.diet_system import (
     SavedMealPlan,
     UserDietPreference,
 )
-from database.session import engine
 
 COMBINED_CSV = Path(__file__).resolve().parent.parent / "datasets" / "combined_foods.csv"
-
-for _tbl in (
-    CombinedFood.__table__,
-    DailyFoodLog.__table__,
-    SavedMealPlan.__table__,
-    UserDietPreference.__table__,
-):
-    _tbl.create(bind=engine, checkfirst=True)
 
 
 def _to_float(val: str | None) -> float | None:
