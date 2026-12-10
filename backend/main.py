@@ -7,6 +7,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
+from database.models.base import Base
+import database.models  # noqa: F401 - register all SQLAlchemy models
+from database.session import engine
+
 from backend.core import config
 from backend.core.errors import (
     error_response, http_exception_handler, unexpected_exception_handler,
@@ -73,6 +77,11 @@ async def security_and_request_id(request: Request, call_next):
     log_request(request_id, request.method, request.url.path, response.status_code,
                 (time.perf_counter() - started) * 1000)
     return response
+
+
+@app.on_event("startup")
+def ensure_database_tables():
+    Base.metadata.create_all(bind=engine)
 
 
 @app.get("/api/health")
