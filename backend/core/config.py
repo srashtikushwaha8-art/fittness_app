@@ -11,6 +11,7 @@ LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
 ALLOWED_ORIGINS = os.getenv("ALLOWED_ORIGINS", "")
 LLM_API_KEY = os.getenv("LLM_API_KEY", "")
 LLM_MODEL = os.getenv("LLM_MODEL", "")
+FOOD_API_KEY = os.getenv("FOOD_API_KEY", "").strip()
 
 
 @dataclass(frozen=True)

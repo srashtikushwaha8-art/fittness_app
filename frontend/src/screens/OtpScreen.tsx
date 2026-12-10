@@ -12,6 +12,7 @@ interface OtpScreenProps {
   purpose: "login" | "register" | "reset";
   expiresInSeconds?: number;
   cooldownSeconds?: number;
+  devOtp?: string | null;
   onResendOtp: () => Promise<void>;
   onBack: () => void;
   onVerifySuccess: (verifiedCode: string, result: OtpVerifyResult) => void;
@@ -26,6 +27,7 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({
   purpose,
   expiresInSeconds = 300,
   cooldownSeconds = 30,
+  devOtp = null,
   onResendOtp,
   onBack,
   onVerifySuccess,
@@ -205,6 +207,24 @@ export const OtpScreen: React.FC<OtpScreenProps> = ({
               </div>
             )}
           </div>
+
+          {devOtp && (
+            <div className="w-full flex items-center justify-between px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-800">
+              <span>
+                Local Dev OTP: <strong className="tracking-widest font-extrabold">{devOtp}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setDigits(devOtp.slice(0, 4).split(""));
+                  setError("");
+                }}
+                className="px-2.5 py-1 rounded-lg bg-blue-600 text-white font-semibold hover:bg-blue-700"
+              >
+                Auto-fill
+              </button>
+            </div>
+          )}
         </div>
 
         <form id="otp-form" onSubmit={handleVerify} className="flex flex-col items-center gap-4 mt-1" noValidate>

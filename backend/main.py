@@ -3,6 +3,7 @@ import uuid
 from pathlib import Path
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
@@ -17,6 +18,7 @@ from backend.routes.auth import router as auth_router
 from backend.routes.diet_system import router as diet_system_router
 from backend.routes.exercises import router as exercises_router
 from backend.routes.fitness import router as fitness_router
+from backend.routes.images import router as images_router
 from backend.routes.nutrition import router as nutrition_router
 from backend.routes.otp import router as otp_router
 from backend.routes.posture import router as posture_router
@@ -35,6 +37,20 @@ app = FastAPI(
 app.add_exception_handler(StarletteHTTPException, http_exception_handler)
 app.add_exception_handler(RequestValidationError, validation_exception_handler)
 app.add_exception_handler(Exception, unexpected_exception_handler)
+
+_origins = [o.strip() for o in config.ALLOWED_ORIGINS.split(",") if o.strip()]
+for _local in ("http://localhost:5173", "http://127.0.0.1:5173"):
+    if _local not in _origins:
+        _origins.append(_local)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
 @app.middleware("http")
@@ -75,6 +91,7 @@ app.include_router(tracker_router)
 app.include_router(exercises_router)
 app.include_router(diet_system_router)
 app.include_router(supplements_router)
+app.include_router(images_router)
 
 # Mount exercise GIF media directory
 media_dir = Path(__file__).resolve().parent / "media"

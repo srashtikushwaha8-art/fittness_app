@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
-import { Bot, Camera, CheckCircle2, Smartphone } from "lucide-react";
+import { Bot, Camera, CheckCircle2 } from "lucide-react";
 import { BackgroundBlobs } from "./components/BackgroundBlobs";
 import { BottomNav } from "./components/BottomNav";
+import { DojoIntroLoader } from "./components/DojoIntroLoader";
 import { DEFAULT_HABITS, DEFAULT_TASKS } from "./data/appData";
 import { apiGetProfile, apiGetTrackerState, apiSaveTrackerState, apiSendOtp, OtpSendResult } from "./services/api";
 import { AIAssistantScreen } from "./screens/AIAssistantScreen";
@@ -19,7 +20,6 @@ import { SettingsScreen } from "./screens/SettingsScreen";
 import { ShopScreen } from "./screens/ShopScreen";
 import { SplashScreen } from "./screens/SplashScreen";
 import {
-  AUTH_SCREENS,
   AuthScreenId,
   CartItem,
   DailyTask,
@@ -85,6 +85,7 @@ function loadFromStorage<T>(key: string, fallback: T): T {
 }
 
 export function App() {
+  const [showIntro, setShowIntro] = useState(true);
   const [appMode, setAppMode] = useState<"auth" | "main">("auth");
   const [authScreen, setAuthScreen] = useState<AuthScreenId>("splash");
   const [mainTab, setMainTab] = useState<MainTabId>("home");
@@ -216,61 +217,8 @@ export function App() {
 
   return (
     <div className="min-h-[100dvh] bg-[#E2E8F0] text-slate-900 flex flex-col items-center justify-center sm:py-6 sm:px-4">
-      {/* Top Preview Switcher Bar */}
-      <div className="w-full max-w-[440px] mb-3 px-3 sm:px-0 pt-3 sm:pt-0">
-        <div className="flex items-center justify-between text-[11px] text-slate-600 mb-2 px-1">
-          <span className="inline-flex items-center gap-1.5 font-semibold text-blue-700">
-            <Smartphone className="w-3.5 h-3.5" />
-            DOJO • {appMode === "auth" ? "Auth & Setup" : "Main App"}
-          </span>
-
-          <div className="flex items-center gap-1 bg-white p-0.5 rounded-full border border-slate-200 shadow-sm">
-            <button
-              type="button"
-              onClick={() => setAppMode("auth")}
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all ${
-                appMode === "auth" ? "bg-blue-600 text-white" : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Auth Flow
-            </button>
-            <button
-              type="button"
-              onClick={() => setAppMode("main")}
-              className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold transition-all ${
-                appMode === "main" ? "bg-blue-600 text-white" : "text-slate-500 hover:text-slate-900"
-              }`}
-            >
-              Main App
-            </button>
-          </div>
-        </div>
-
-        {appMode === "auth" && (
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            {AUTH_SCREENS.map((item) => {
-              const active = item.id === authScreen;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setAuthScreen(item.id)}
-                  className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-medium transition-all border ${
-                    active
-                      ? "bg-blue-600 text-white border-blue-600 font-semibold shadow-sm"
-                      : "bg-white text-slate-600 border-slate-200 hover:text-slate-900"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              );
-            })}
-          </div>
-        )}
-      </div>
-
       {/* Mobile-First Viewport Frame (375px - 420px) */}
-      <div className="relative w-full max-w-[420px] min-h-[700px] max-h-[840px] sm:rounded-[38px] bg-[#F5F7FA] sm:border sm:border-slate-300/80 sm:shadow-[0_24px_60px_rgba(15,23,42,0.18)] overflow-hidden flex flex-col">
+      <div className="relative w-full max-w-[420px] min-h-[100dvh] sm:min-h-[740px] sm:max-h-[860px] sm:rounded-[38px] bg-[#F5F7FA] sm:border sm:border-slate-300/80 sm:shadow-[0_24px_60px_rgba(15,23,42,0.18)] overflow-hidden flex flex-col">
         <BackgroundBlobs />
 
         {/* Floating Toast */}
@@ -287,7 +235,9 @@ export function App() {
 
         {/* Scrollable Screen Content */}
         <main className="relative z-10 flex-1 flex flex-col overflow-y-auto no-scrollbar">
-          {appMode === "auth" ? (
+          {showIntro ? (
+            <DojoIntroLoader onComplete={() => setShowIntro(false)} />
+          ) : appMode === "auth" ? (
             <>
               {authScreen === "splash" && (
                 <SplashScreen
@@ -389,6 +339,7 @@ export function App() {
                   purpose={otpPurpose}
                   expiresInSeconds={otpDelivery?.expires_in}
                   cooldownSeconds={otpDelivery?.cooldown_seconds}
+                  devOtp={otpDelivery?.dev_otp}
                   onResendOtp={async () => {
                     const res = await apiSendOtp(contactForOtp, otpPurpose);
                     setOtpDelivery(res);
@@ -440,7 +391,14 @@ export function App() {
               {authScreen === "person-registration" && (
                 <PersonRegistrationScreen
                   initialProfile={profile}
-                  onBack={() => setAuthScreen("otp")}
+                  onBack={() => {
+                    if (userId) {
+                      setAppMode("main");
+                      setMainTab("settings");
+                    } else {
+                      setAuthScreen("otp");
+                    }
+                  }}
                   onComplete={(updatedProfile) => {
                     setProfile(updatedProfile);
                     setAppMode("main");
@@ -556,6 +514,10 @@ export function App() {
                   onReplayAuth={() => {
                     setAppMode("auth");
                     setAuthScreen("login");
+                  }}
+                  onOpenProfileSetup={() => {
+                    setAppMode("auth");
+                    setAuthScreen("person-registration");
                   }}
                   onNotify={notify}
                 />

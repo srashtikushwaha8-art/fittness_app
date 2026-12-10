@@ -11,6 +11,9 @@ import {
   Utensils,
 } from "lucide-react";
 import { GlassCard } from "../components/GlassCard";
+import { DailyNutritionSummary } from "../components/diet/DailyNutritionSummary";
+import { UnifiedFoodMenu } from "../components/diet/UnifiedFoodMenu";
+import { FoodMealCard, SwapOption } from "../components/diet/FoodMealCard";
 import {
   AiRecommendationResponse,
   apiCreateFoodLog,
@@ -34,13 +37,13 @@ interface MealTrackerScreenProps {
   onSaveMealState?: (config: MealTrackerConfig, loggedIds: string[]) => void;
 }
 
-type DietSubTab = "ai_plan" | "explorer" | "tracker" | "prefs";
+type DietSubTab = "ai_plan" | "explorer" | "tracker" | "prefs" | "builder";
 
 export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
   userId,
   savedConfig,
 }) => {
-  const [subTab, setSubTab] = useState<DietSubTab>("ai_plan");
+  const [subTab, setSubTab] = useState<DietSubTab>("explorer");
 
   // User targets (hydrated from /api/analysis when signed in)
   const [targetKcal, setTargetKcal] = useState(2100);
@@ -61,6 +64,7 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
   // AI Recommendations state
   const [aiPlan, setAiPlan] = useState<AiRecommendationResponse | null>(null);
   const [aiLoading, setAiLoading] = useState(false);
+  const [dietPrompt, setDietPrompt] = useState("");
 
   // Food Explorer state (13,972 combined foods)
   const [searchQ, setSearchQ] = useState("");
@@ -145,7 +149,7 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
 
   useEffect(() => {
     runAiRecommendation();
-  }, []);
+  }, [diet, cuisine, goal]);
 
   useEffect(() => {
     if (subTab !== "explorer") return;
@@ -231,8 +235,8 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
             <Utensils className="w-4 h-4 text-emerald-600" />
           </div>
           <div>
-            <h1 className="text-lg font-extrabold text-slate-900">AI DIET &amp; NUTRITION</h1>
-            <p className="text-[11px] text-slate-500">Indian &amp; International • 13,972 foods</p>
+            <h1 className="text-lg font-extrabold text-slate-900">FOOD &amp; DIET GUIDE</h1>
+            <p className="text-[11px] text-slate-500">USDA • Open Food Facts • TheMealDB • FoodieCrisp</p>
           </div>
         </div>
         <span className="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[10px] font-bold text-emerald-700">
@@ -246,21 +250,34 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
         </div>
       )}
 
+      {/* Daily Summary Ring & Macro Gradient Bars */}
+      <div className="px-4 mt-1">
+        <DailyNutritionSummary
+          eatenCalories={totals.calories}
+          targetCalories={targetKcal}
+          eatenProtein={totals.protein}
+          targetProtein={targetProtein}
+          eatenCarbs={totals.carbohydrates}
+          targetCarbs={targetCarbs}
+          eatenFat={totals.fat}
+          targetFat={targetFat}
+        />
+      </div>
+
       {/* Sub-navigation */}
-      <div className="px-4 mt-2">
-        <div className="grid grid-cols-4 gap-1 bg-slate-200/70 p-1 rounded-xl text-[11px] font-semibold">
+      <div className="px-4 mt-2.5">
+        <div className="flex gap-1 bg-slate-200/70 p-1 rounded-xl text-[11px] font-semibold">
           {[
-            { id: "ai_plan" as DietSubTab, label: "AI Plan" },
-            { id: "explorer" as DietSubTab, label: "Explorer" },
-            { id: "tracker" as DietSubTab, label: "Tracker" },
-            { id: "prefs" as DietSubTab, label: "Prefs" },
+            { id: "explorer" as DietSubTab, label: "Food Menu" },
+            { id: "ai_plan" as DietSubTab, label: "Daily Planner" },
+            { id: "tracker" as DietSubTab, label: "My Log" },
           ].map((t) => (
             <button
               key={t.id}
               type="button"
               onClick={() => setSubTab(t.id)}
-              className={`py-2 rounded-lg transition-all ${
-                subTab === t.id ? "bg-white text-emerald-700 shadow-sm" : "text-slate-600"
+              className={`flex-1 px-2.5 py-2 rounded-lg transition-all whitespace-nowrap ${
+                subTab === t.id ? "bg-white text-emerald-700 shadow-sm font-bold" : "text-slate-600"
               }`}
             >
               {t.label}
@@ -286,6 +303,23 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
               >
                 {aiLoading ? "Generating…" : "Regenerate"}
               </button>
+            </div>
+
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={dietPrompt}
+                onChange={(e) => setDietPrompt(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    setSubTab("explorer");
+                    setSearchQ(dietPrompt);
+                  }
+                }}
+                placeholder="Prompt / search food (e.g. high protein paneer, oats, dal)..."
+                className="w-full pl-8 pr-3 py-2 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-emerald-500"
+              />
             </div>
 
             <div className="grid grid-cols-3 gap-1.5">
@@ -330,211 +364,126 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
             )}
           </GlassCard>
 
-          {aiPlan?.meals.map((meal) => (
-            <GlassCard key={meal.meal_slot} className="p-3.5 space-y-2.5">
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2">
-                <div>
-                  <h3 className="text-sm font-bold text-slate-900">{meal.title}</h3>
-                  <p className="text-[10px] text-slate-400">{meal.time} • Target {meal.target_kcal} kcal</p>
-                </div>
-                <div className="text-right text-[11px]">
-                  <p className="font-bold text-emerald-700">{meal.total_calories} kcal</p>
-                  <p className="text-slate-500">P {meal.total_protein}g • C {meal.total_carbohydrates}g • F {meal.total_fat}g</p>
-                </div>
-              </div>
-
-              {meal.items.map((item) => (
-                <div key={item.food_id} className="p-2.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900">{item.food_name}</p>
-                      <p className="text-[10px] text-slate-500">
-                        {item.quantity_g}g • {item.food_region} • {item.calories} kcal • P:{item.protein}g C:{item.carbohydrates}g F:{item.fat}g
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        handleLogFood(
-                          item.food_id,
-                          item.food_name,
-                          item.quantity_g,
-                          meal.meal_slot as any,
-                          {
-                            calories: item.calories,
-                            protein: item.protein,
-                            carbohydrates: item.carbohydrates,
-                            fat: item.fat,
-                            fiber: item.fiber,
-                          }
-                        )
-                      }
-                      className="shrink-0 px-2.5 py-1 rounded-full bg-emerald-600 text-white text-[10px] font-bold hover:bg-emerald-700"
-                    >
-                      + Log
-                    </button>
+          {aiLoading && (
+            <div className="space-y-3">
+              {[1, 2].map((sk) => (
+                <div key={sk} className="rounded-3xl bg-white border border-slate-200 p-3.5 space-y-2.5 animate-pulse">
+                  <div className="h-36 rounded-2xl bg-slate-200" />
+                  <div className="h-4 w-2/3 rounded bg-slate-200" />
+                  <div className="flex gap-2">
+                    <div className="h-5 w-16 rounded-full bg-slate-200" />
+                    <div className="h-5 w-16 rounded-full bg-slate-200" />
+                    <div className="h-5 w-16 rounded-full bg-slate-200" />
                   </div>
-                  <p className="text-[10px] text-emerald-700 flex items-center gap-1">
-                    <Sparkles className="w-3 h-3 shrink-0" />
-                    {item.reason}
-                  </p>
                 </div>
-              ))}
-            </GlassCard>
-          ))}
-        </div>
-      )}
-
-      {/* TAB 2: FOOD NUTRITION EXPLORER */}
-      {subTab === "explorer" && (
-        <div className="px-4 mt-3 space-y-3">
-          <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3.5 py-2.5 shadow-sm">
-            <Search className="w-4 h-4 text-slate-400 shrink-0" />
-            <input
-              type="text"
-              value={searchQ}
-              onChange={(e) => setSearchQ(e.target.value)}
-              placeholder="Search Indian & international foods (e.g. dal, paneer, chicken, oats)..."
-              className="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
-            />
-          </div>
-
-          <div className="grid grid-cols-2 gap-2">
-            <select
-              value={regionFilter}
-              onChange={(e) => setRegionFilter(e.target.value)}
-              className="rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-[11px] font-medium text-slate-700"
-            >
-              <option value="">All Regions (13,972)</option>
-              <option value="Indian">Indian Foods (618)</option>
-              <option value="International">International (13,354)</option>
-            </select>
-
-            <select
-              value={dietFilter}
-              onChange={(e) => setDietFilter(e.target.value)}
-              className="rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-[11px] font-medium text-slate-700"
-            >
-              <option value="">All Dietary Tags</option>
-              <option value="vegan">Vegan</option>
-              <option value="vegetarian">Vegetarian</option>
-              <option value="eggetarian">Eggetarian</option>
-              <option value="non_vegetarian">Non-Vegetarian</option>
-            </select>
-
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-[11px] font-medium text-slate-700"
-            >
-              <option value="">All Categories</option>
-              {categories.slice(0, 45).map((c) => (
-                <option key={c} value={c}>{c}</option>
-              ))}
-            </select>
-
-            <input
-              type="number"
-              value={minProtein}
-              onChange={(e) => setMinProtein(e.target.value)}
-              placeholder="Min protein g/100g"
-              className="rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-[11px] text-slate-900 placeholder-slate-400"
-            />
-          </div>
-
-          <p className="text-[11px] text-slate-500">
-            Showing {foods.length} of {totalFoods.toLocaleString()} matching foods (nutrition per 100g)
-          </p>
-
-          {selectedFood && (
-            <GlassCard className="p-3.5 border-emerald-300 bg-emerald-50/40 space-y-2.5">
-              <div className="flex items-start justify-between">
-                <div>
-                  <p className="text-xs font-bold text-slate-900">{selectedFood.food_name}</p>
-                  <p className="text-[10px] text-slate-500">{selectedFood.food_source}</p>
-                </div>
-                <button type="button" onClick={() => setSelectedFood(null)} className="text-xs text-slate-500">Close</button>
-              </div>
-              <div className="grid grid-cols-2 gap-2">
-                <input
-                  type="number"
-                  value={gramsInput}
-                  onChange={(e) => setGramsInput(e.target.value)}
-                  className="rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900"
-                  placeholder="Grams (e.g. 150)"
-                />
-                <select
-                  value={slotInput}
-                  onChange={(e) => setSlotInput(e.target.value as any)}
-                  className="rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-xs text-slate-800"
-                >
-                  <option value="breakfast">Breakfast</option>
-                  <option value="lunch">Lunch</option>
-                  <option value="snacks">Evening Snacks</option>
-                  <option value="dinner">Dinner</option>
-                </select>
-              </div>
-              {(() => {
-                const g = Math.max(1, Number(gramsInput) || 100);
-                const f = g / 100;
-                const scaled = {
-                  calories: Math.round((selectedFood.calories || 0) * f * 10) / 10,
-                  protein: Math.round((selectedFood.protein || 0) * f * 10) / 10,
-                  carbohydrates: Math.round((selectedFood.carbohydrates || 0) * f * 10) / 10,
-                  fat: Math.round((selectedFood.fat || 0) * f * 10) / 10,
-                  fiber: Math.round((selectedFood.fiber || 0) * f * 10) / 10,
-                };
-                return (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      handleLogFood(selectedFood.food_id, selectedFood.food_name, g, slotInput, scaled);
-                      setSelectedFood(null);
-                    }}
-                    className="w-full py-2.5 rounded-full bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
-                  >
-                    Add {g}g ({scaled.calories} kcal, {scaled.protein}g protein) to {slotInput}
-                  </button>
-                );
-              })()}
-            </GlassCard>
-          )}
-
-          {explorerLoading ? (
-            <GlassCard className="p-5 text-center text-xs text-slate-500">Searching database…</GlassCard>
-          ) : (
-            <div className="space-y-2">
-              {foods.map((f) => (
-                <GlassCard key={f.food_id} className="p-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-xs font-bold text-slate-900">{f.food_name}</p>
-                      <p className="text-[10px] text-slate-500 mt-0.5">
-                        {f.food_region} • {f.food_category} • {f.preparation_type} • {f.dietary_tag}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedFood(f)}
-                      className="shrink-0 w-7 h-7 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 flex items-center justify-center hover:bg-emerald-600 hover:text-white"
-                    >
-                      <Plus className="w-3.5 h-3.5" />
-                    </button>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mt-2 text-[10px] font-semibold">
-                    <span className="text-orange-600">{f.calories} kcal/100g</span>
-                    <span className="text-emerald-700">P: {f.protein ?? "—"}g</span>
-                    <span className="text-blue-700">C: {f.carbohydrates ?? "—"}g</span>
-                    <span className="text-amber-700">F: {f.fat ?? "—"}g</span>
-                    <span className="text-slate-500">Fib: {f.fiber ?? "—"}g</span>
-                  </div>
-                  <p className="text-[9px] text-slate-400 mt-1 flex items-center gap-1">
-                    <Database className="w-2.5 h-2.5" /> {f.food_source}
-                  </p>
-                </GlassCard>
               ))}
             </div>
           )}
+
+          {!aiLoading && aiPlan && aiPlan.meals.length === 0 && (
+            <GlassCard className="p-6 text-center text-xs text-slate-500">
+              No meals matched your filters. Try broadening your cuisine or dietary preference and tap Regenerate.
+            </GlassCard>
+          )}
+
+          {!aiLoading &&
+            aiPlan?.meals.map((meal) => {
+              const mealPct = Math.min(100, Math.round((meal.total_calories / Math.max(meal.target_kcal, 1)) * 100));
+              return (
+                <div key={meal.meal_slot} className="space-y-2.5">
+                  <GlassCard className="p-3.5 space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <h3 className="text-sm font-extrabold text-slate-900">{meal.title}</h3>
+                        <p className="text-[10px] text-slate-400">
+                          {meal.time} • Target {meal.target_kcal} kcal
+                        </p>
+                      </div>
+                      <div className="text-right text-[11px]">
+                        <p className="font-extrabold text-emerald-700">{meal.total_calories} kcal</p>
+                        <p className="text-[10px] text-slate-500">
+                          P {meal.total_protein}g • C {meal.total_carbohydrates}g • F {meal.total_fat}g
+                        </p>
+                      </div>
+                    </div>
+                    <div className="h-1.5 rounded-full bg-slate-100 overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-gradient-to-r from-orange-400 via-amber-400 to-emerald-500 transition-all duration-500"
+                        style={{ width: `${mealPct}%` }}
+                      />
+                    </div>
+                  </GlassCard>
+
+                  {meal.items.map((item) => (
+                    <FoodMealCard
+                      key={item.food_id}
+                      item={item}
+                      onLog={(loggedItem) =>
+                        handleLogFood(
+                          loggedItem.food_id,
+                          loggedItem.food_name,
+                          loggedItem.quantity_g,
+                          meal.meal_slot as any,
+                          {
+                            calories: loggedItem.calories,
+                            protein: loggedItem.protein,
+                            carbohydrates: loggedItem.carbohydrates,
+                            fat: loggedItem.fat,
+                            fiber: loggedItem.fiber ?? 0,
+                          }
+                        )
+                      }
+                      onSwap={(oldFoodId, swap: SwapOption) => {
+                        setAiPlan((prev) => {
+                          if (!prev) return prev;
+                          return {
+                            ...prev,
+                            meals: prev.meals.map((m) => {
+                              if (m.meal_slot !== meal.meal_slot) return m;
+                              const nextItems = m.items.map((it) =>
+                                it.food_id === oldFoodId
+                                  ? {
+                                      ...it,
+                                      food_id: swap.food_id,
+                                      food_name: swap.food_name,
+                                      food_category: swap.food_category,
+                                      food_region: swap.food_region,
+                                      dietary_tag: swap.dietary_tag || it.dietary_tag,
+                                      quantity_g: swap.quantity_g,
+                                      calories: swap.calories,
+                                      protein: swap.protein,
+                                      carbohydrates: swap.carbohydrates,
+                                      fat: swap.fat,
+                                      fiber: swap.fiber ?? null,
+                                      reason: swap.reason || "Swapped to macro-similar alternative.",
+                                    }
+                                  : it
+                              );
+                              return {
+                                ...m,
+                                items: nextItems,
+                                total_calories: Math.round(nextItems.reduce((s, x) => s + x.calories, 0) * 10) / 10,
+                                total_protein: Math.round(nextItems.reduce((s, x) => s + x.protein, 0) * 10) / 10,
+                                total_carbohydrates: Math.round(nextItems.reduce((s, x) => s + x.carbohydrates, 0) * 10) / 10,
+                                total_fat: Math.round(nextItems.reduce((s, x) => s + x.fat, 0) * 10) / 10,
+                              };
+                            }),
+                          };
+                        });
+                        flash(`Swapped to ${swap.food_name}`);
+                      }}
+                    />
+                  ))}
+                </div>
+              );
+            })}
+        </div>
+      )}
+
+      {/* TAB 2: UNIFIED FOOD MENU (4 APIs) */}
+      {subTab === "explorer" && (
+        <div className="px-4 mt-3">
+          <UnifiedFoodMenu onAddToDailyDiet={handleLogFood} />
         </div>
       )}
 
@@ -692,6 +641,10 @@ export const MealTrackerScreen: React.FC<MealTrackerScreenProps> = ({
           </GlassCard>
         </div>
       )}
+
+      <p className="mx-4 mt-4 mb-2 text-center text-[10px] text-slate-400">
+        Nutrition values are estimates. This is general guidance, not medical advice.
+      </p>
     </div>
   );
 };

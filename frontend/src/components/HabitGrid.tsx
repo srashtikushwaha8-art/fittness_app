@@ -10,15 +10,11 @@ interface HabitGridProps {
 }
 
 const WEEK_BANDS = [
-  { label: "W1", start: 0, end: 7, bg: "bg-indigo-500", border: "border-indigo-400", headerText: "text-indigo-700" },
-  { label: "W2", start: 7, end: 14, bg: "bg-pink-500", border: "border-pink-400", headerText: "text-pink-700" },
-  { label: "W3", start: 14, end: 21, bg: "bg-amber-500", border: "border-amber-400", headerText: "text-amber-700" },
-  { label: "W4", start: 21, end: 28, bg: "bg-emerald-500", border: "border-emerald-400", headerText: "text-emerald-700" },
+  { label: "W1", start: 0, end: 7 },
+  { label: "W2", start: 7, end: 14 },
+  { label: "W3", start: 14, end: 21 },
+  { label: "W4", start: 21, end: 28 },
 ];
-
-function getWeekStyle(dayIdx: number) {
-  return WEEK_BANDS[Math.floor(dayIdx / 7)] || WEEK_BANDS[3];
-}
 
 export const HabitGrid: React.FC<HabitGridProps> = ({
   habits,
@@ -30,15 +26,15 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
     <div className="overflow-x-auto no-scrollbar pb-1">
       <div className="min-w-[680px]">
         {/* Week Band Header */}
-        <div className="grid grid-cols-[132px_repeat(28,minmax(18px,1fr))] gap-1 mb-1 items-center">
-          <div className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider pl-1">
+        <div className="grid grid-cols-[132px_repeat(28,minmax(18px,1fr))] gap-1 mb-1.5 items-center">
+          <div className="text-[11px] font-bold text-slate-400 uppercase tracking-wider pl-1">
             Habit
           </div>
           {WEEK_BANDS.map((week) => (
             <div
               key={week.label}
               style={{ gridColumn: "span 7 / span 7" }}
-              className={`text-center text-[10px] font-bold uppercase tracking-widest py-1 rounded-md bg-white/[0.03] ${week.headerText}`}
+              className="text-center text-[10px] font-bold uppercase tracking-widest py-1 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-700"
             >
               {week.label}
             </div>
@@ -53,8 +49,10 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
             return (
               <div
                 key={idx}
-                className={`text-center text-[10px] font-semibold tabular-nums rounded ${
-                  isToday ? "text-emerald-400 bg-emerald-500/15 py-0.5" : "text-slate-500"
+                className={`text-center text-[10px] font-bold tabular-nums rounded-md ${
+                  isToday
+                    ? "text-emerald-700 bg-emerald-100 py-0.5"
+                    : "text-slate-400"
                 }`}
               >
                 {idx + 1}
@@ -71,7 +69,7 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
               className="grid grid-cols-[132px_repeat(28,minmax(18px,1fr))] gap-1 items-center"
             >
               <div className="flex items-center justify-between gap-1 pr-2 min-w-0">
-                <span className="text-xs font-medium text-slate-800 truncate flex items-center gap-1.5">
+                <span className="text-xs font-semibold text-slate-800 truncate flex items-center gap-1.5">
                   <span>{habit.icon}</span>
                   <span className="truncate">{habit.name}</span>
                 </span>
@@ -80,7 +78,7 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
                     type="button"
                     onClick={() => onRemoveHabit(habit.id)}
                     aria-label={`Remove ${habit.name}`}
-                    className="text-slate-600 hover:text-rose-400 transition-colors p-0.5 shrink-0"
+                    className="text-slate-400 hover:text-rose-500 transition-colors p-0.5 shrink-0"
                   >
                     <Trash2 className="w-3 h-3" />
                   </button>
@@ -88,7 +86,6 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
               </div>
 
               {habit.days.map((done, dayIdx) => {
-                const band = getWeekStyle(dayIdx);
                 const isToday = dayIdx === activeDayIndex;
                 return (
                   <button
@@ -96,12 +93,12 @@ export const HabitGrid: React.FC<HabitGridProps> = ({
                     type="button"
                     onClick={() => onToggleCell(habit.id, dayIdx)}
                     aria-label={`${habit.name} day ${dayIdx + 1}: ${done ? "done" : "not done"}`}
-                    className={`h-5 w-full rounded-[5px] flex items-center justify-center transition-all border ${
+                    className={`h-5 w-full rounded-md flex items-center justify-center transition-all border ${
                       done
-                        ? `${band.bg} ${band.border} text-slate-950 shadow-sm`
-                        : `bg-[#0F131C] ${
-                            isToday ? "border-emerald-500/50" : "border-white/[0.06]"
-                          } hover:border-white/25`
+                        ? "bg-gradient-to-br from-emerald-400 to-green-600 border-emerald-500 text-white shadow-sm"
+                        : isToday
+                        ? "bg-emerald-50 border-emerald-400 hover:border-emerald-600"
+                        : "bg-slate-100 border-slate-200/80 hover:border-emerald-300"
                     }`}
                   >
                     {done && <Check className="w-3 h-3 stroke-[3]" />}

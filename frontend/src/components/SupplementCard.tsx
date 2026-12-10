@@ -1,6 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 import { FlaskConical, Pill, ShieldAlert } from "lucide-react";
 import { GlassCard } from "./GlassCard";
+import { SmartImage } from "./SmartImage";
 import { SupplementRecord } from "../services/api";
 
 interface SupplementCardProps {
@@ -35,10 +36,6 @@ export const SupplementFallbackVisual: React.FC<{ category: string; form: string
 };
 
 export const SupplementCard: React.FC<SupplementCardProps> = ({ supplement, onSelect }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-  const imageSrc = supplement.image_url || `/api/supplements/${encodeURIComponent(supplement.id)}/image`;
-  const showImage = !imgFailed;
-
   return (
     <button
       type="button"
@@ -48,20 +45,14 @@ export const SupplementCard: React.FC<SupplementCardProps> = ({ supplement, onSe
       <GlassCard className="p-3 h-full flex flex-col justify-between hover:border-blue-300 transition-all">
         <div>
           <div className="relative h-24 rounded-xl overflow-hidden border border-slate-200/80 mb-2.5">
-            {showImage ? (
-              <img
-                src={imageSrc}
-                alt={supplement.display_name}
-                loading="lazy"
-                onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <SupplementFallbackVisual
-                category={supplement.category}
-                form={supplement.catalogue_form}
-              />
-            )}
+            <SmartImage
+              itemId={`sup-${supplement.id}`}
+              name={supplement.name || supplement.display_name}
+              category="supplement"
+              initialUrl={supplement.image_url}
+              alt={supplement.display_name}
+              className="w-full h-full"
+            />
             <span className="absolute top-1.5 left-1.5 px-2 py-0.5 rounded-full bg-white/90 border border-slate-200 text-[9px] font-bold text-slate-700">
               {supplement.id}
             </span>

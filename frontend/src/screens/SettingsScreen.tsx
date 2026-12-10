@@ -24,6 +24,7 @@ import { PersonProfile } from "../types";
 interface SettingsScreenProps {
   profile: PersonProfile;
   onReplayAuth: () => void;
+  onOpenProfileSetup?: () => void;
   onNotify: (msg: string) => void;
 }
 
@@ -75,6 +76,7 @@ function loadPrefs(): SettingsPrefs {
 export const SettingsScreen: React.FC<SettingsScreenProps> = ({
   profile,
   onReplayAuth,
+  onOpenProfileSetup,
   onNotify,
 }) => {
   const [subScreen, setSubScreen] = useState<SubScreen>(null);
@@ -533,8 +535,19 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
         </GlassCard>
       </div>
 
-      {/* Auth / Profile Switcher */}
-      <div className="px-4 mt-4">
+      {/* Profile Setup & Auth Switcher */}
+      <div className="px-4 mt-4 space-y-2">
+        {onOpenProfileSetup && (
+          <button
+            type="button"
+            onClick={onOpenProfileSetup}
+            className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition-all shadow-sm"
+          >
+            <Pencil className="w-4 h-4" />
+            Edit Personal &amp; Body Registration Details
+          </button>
+        )}
+
         <button
           type="button"
           onClick={onReplayAuth}

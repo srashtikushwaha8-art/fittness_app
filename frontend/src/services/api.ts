@@ -196,6 +196,7 @@ export interface OtpSendResult {
   email_sent: boolean;
   expires_in: number;
   cooldown_seconds: number;
+  dev_otp?: string | null;
 }
 
 export interface OtpVerifyResult {
@@ -328,6 +329,22 @@ export interface CombinedFoodItem {
   dietary_tag: string;
 }
 
+export interface AiRecommendationSwap {
+  food_id: string;
+  food_name: string;
+  food_category: string;
+  food_region: string;
+  dietary_tag?: string | null;
+  quantity_g: number;
+  calories: number;
+  protein: number;
+  carbohydrates: number;
+  fat: number;
+  fiber?: number | null;
+  kcal_diff: number;
+  reason?: string;
+}
+
 export interface AiRecommendationItem {
   food_id: string;
   food_name: string;
@@ -339,11 +356,12 @@ export interface AiRecommendationItem {
   protein: number;
   carbohydrates: number;
   fat: number;
-  fiber: number;
+  fiber: number | null;
   similarity_score: number;
   cluster_id: number;
   food_source: string;
   reason: string;
+  swaps?: AiRecommendationSwap[];
 }
 
 export interface AiRecommendationMeal {

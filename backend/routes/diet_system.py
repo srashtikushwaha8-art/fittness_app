@@ -10,6 +10,14 @@ from backend.dependencies import get_current_user, get_db, verify_csrf_header
 from backend.repositories import auth_repo, diet_system_repo, profile_repo
 from backend.services.ai_recommender import generate_ai_diet_recommendations
 from backend.services.auth import hash_session_token
+from backend.services.food_database import query_food_database
+from backend.services.unified_food_service import (
+    get_unified_food_detail,
+    hydrate_category_if_needed,
+    hydrate_search_if_needed,
+    list_unified_categories,
+    query_unified_foods,
+)
 from database.models.user import User
 
 router = APIRouter(prefix="/api", tags=["diet-system"])
@@ -75,6 +83,29 @@ async def search_dataset_foods(
 @router.get("/foods/categories")
 async def list_food_categories(db: Session = Depends(get_db)):
     return diet_system_repo.get_combined_categories(db)
+
+
+@router.get("/foods/database")
+async def get_food_database(
+    category: str = Query("All Foods"),
+    q: Optional[str] = Query(None, max_length=80),
+    high_protein: bool = Query(False),
+    low_carb: bool = Query(False),
+    low_fat: bool = Query(False),
+    vegetarian: bool = Query(False),
+    limit: int = Query(24, ge=1, le=50),
+    db: Session = Depends(get_db),
+):
+    return query_food_database(
+        db,
+        category=category,
+        q=q,
+        high_protein=high_protein,
+        low_carb=low_carb,
+        low_fat=low_fat,
+        vegetarian=vegetarian,
+        limit=limit,
+    )
 
 
 @router.get("/foods/{food_id}")
@@ -301,3 +332,51 @@ async def save_preferences(
         daily_meals=payload.daily_meals,
     )
     return {"message": "Preferences saved"}
+
+
+@router.get("/unified-foods/categories")
+async def get_unified_food_categories(db: Session = Depends(get_db)):
+    return {"categories": list_unified_categories(db)}
+
+
+@router.get("/unified-foods")
+async def search_unified_foods(
+    q: str = Query(default="", max_length=120),
+    category: Optional[str] = Query(default=None),
+    dietary: Optional[str] = Query(default=None),
+    max_calories: Optional[float] = Query(default=None, ge=0),
+    min_protein: Optional[float] = Query(default=None, ge=0),
+    max_carbs: Optional[float] = Query(default=None, ge=0),
+    max_fat: Optional[float] = Query(default=None, ge=0),
+    sort_by: str = Query(default="relevance"),
+    page: int = Query(default=1, ge=1),
+    page_size: int = Query(default=24, ge=1, le=60),
+    refresh: bool = Query(default=False),
+    db: Session = Depends(get_db),
+):
+    if category and category != "All":
+        await hydrate_category_if_needed(db, category, force=refresh)
+    if q.strip():
+        await hydrate_search_if_needed(db, q, category_name=category if category and category != "All" else None)
+
+    return query_unified_foods(
+        db,
+        q=q,
+        category=category,
+        dietary=dietary,
+        max_calories=max_calories,
+        min_protein=min_protein,
+        max_carbs=max_carbs,
+        max_fat=max_fat,
+        sort_by=sort_by,
+        page=page,
+        page_size=page_size,
+    )
+
+
+@router.get("/unified-foods/{food_id}")
+async def get_unified_food(food_id: str, db: Session = Depends(get_db)):
+    detail = get_unified_food_detail(db, food_id)
+    if not detail:
+        raise HTTPException(status_code=404, detail="Food item not found")
+    return detail

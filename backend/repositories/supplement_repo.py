@@ -2,7 +2,6 @@ import json
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-import httpx
 from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
@@ -166,73 +165,3 @@ def get_supplement_by_id(db: Session, supplement_id: str) -> Optional[Dict[str, 
         .first()
     )
     return serialize_supplement(row) if row else None
-
-
-_WIKIMEDIA_API = "https://commons.wikimedia.org/w/api.php"
-_WIKIMEDIA_HEADERS = {"User-Agent": "FitWiseApp/1.0 (https://fitwise.local; dev@fitwise.local)"}
-_IMAGE_QUERY_CACHE: Dict[str, Optional[str]] = {}
-
-
-def _query_wikimedia_image(query: str) -> Optional[str]:
-    key = query.strip().lower()
-    if not key:
-        return None
-    if key in _IMAGE_QUERY_CACHE:
-        return _IMAGE_QUERY_CACHE[key]
-
-    params = {
-        "action": "query",
-        "format": "json",
-        "generator": "search",
-        "gsrsearch": f"filetype:bitmap {query}",
-        "gsrnamespace": 6,
-        "gsrlimit": 1,
-        "prop": "imageinfo",
-        "iiprop": "url",
-        "iiurlwidth": 700,
-    }
-    try:
-        res = httpx.get(_WIKIMEDIA_API, params=params, headers=_WIKIMEDIA_HEADERS, timeout=8.0)
-        res.raise_for_status()
-        pages = res.json().get("query", {}).get("pages", {})
-        page = next(iter(pages.values()), None)
-        info = (page or {}).get("imageinfo", [{}])[0]
-        url = info.get("thumburl") or info.get("url")
-        _IMAGE_QUERY_CACHE[key] = url
-        return url
-    except Exception:
-        return None
-
-
-def resolve_and_cache_supplement_image(db: Session, supplement_id: str) -> Optional[str]:
-    """Return cached image_url or resolve via Wikimedia Commons and persist to SQLite."""
-    ensure_supplements_seeded(db)
-    row = (
-        db.query(Supplement)
-        .filter(or_(Supplement.id == supplement_id, Supplement.slug == supplement_id))
-        .first()
-    )
-    if row is None:
-        return None
-    if row.image_url:
-        return row.image_url
-
-    candidates = [
-        row.name,
-        row.ingredient_or_type,
-        f"{row.category} supplement",
-    ]
-    resolved_url: Optional[str] = None
-    for q in candidates:
-        if not q or not q.strip():
-            continue
-        resolved_url = _query_wikimedia_image(q.strip())
-        if resolved_url:
-            break
-
-    if resolved_url:
-        row.image_url = resolved_url
-        row.image_source = "Wikimedia Commons (verified via MediaSearch API)"
-        db.commit()
-
-    return resolved_url

@@ -71,3 +71,16 @@ def test_supplement_detail_and_not_found():
 
     missing = client.get("/api/supplements/DOES_NOT_EXIST_9999")
     assert missing.status_code == 404
+
+
+def test_supplement_discovery_categories_and_unique_images():
+    res = client.get("/api/supplements/discover", params={"category": "Whey Protein", "limit": 12})
+    assert res.status_code == 200
+    payload = res.json()
+    assert len(payload["categories"]) == 14
+    urls = [it["image_url"] for it in payload["items"] if it.get("image_url")]
+    assert len(urls) == len(set(urls))
+    if payload["items"]:
+        first_id = payload["items"][0]["id"]
+        det = client.get(f"/api/supplements/discover/{first_id}")
+        assert det.status_code == 200

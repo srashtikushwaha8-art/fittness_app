@@ -15,7 +15,9 @@ import {
   Star,
 } from "lucide-react";
 import { GlassCard } from "../components/GlassCard";
-import { SupplementCard, SupplementFallbackVisual } from "../components/SupplementCard";
+import { SupplementCard } from "../components/SupplementCard";
+import { SupplementDiscoverySection } from "../components/SupplementDiscoverySection";
+import { SmartImage } from "../components/SmartImage";
 import { STORE_PRODUCTS } from "../data/appData";
 import {
   apiGetSupplementCategories,
@@ -102,8 +104,6 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({
   // Supplement Details Page
   if (selectedSupplement) {
     const s = selectedSupplement;
-    const detailImgSrc = s.image_url || `/api/supplements/${encodeURIComponent(s.id)}/image`;
-    const showDetailImg = !detailImgFailed;
     return (
       <div className="flex flex-col h-full overflow-y-auto no-scrollbar pb-8 bg-[#F5F7FA] px-4 pt-4 space-y-3">
         <div className="flex items-center justify-between">
@@ -124,16 +124,14 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({
 
         <GlassCard className="p-4 space-y-3">
           <div className="h-44 rounded-2xl overflow-hidden border border-slate-200">
-            {showDetailImg ? (
-              <img
-                src={detailImgSrc}
-                alt={s.display_name}
-                onError={() => setDetailImgFailed(true)}
-                className="w-full h-full object-cover"
-              />
-            ) : (
-              <SupplementFallbackVisual category={s.category} form={s.catalogue_form} />
-            )}
+            <SmartImage
+              itemId={`sup-${s.id}`}
+              name={s.name || s.display_name}
+              category="supplement"
+              initialUrl={s.image_url}
+              alt={s.display_name}
+              className="w-full h-full"
+            />
           </div>
 
           <div>
@@ -305,101 +303,9 @@ export const ShopScreen: React.FC<ShopScreenProps> = ({
       </div>
 
       {section === "library" ? (
-        <>
-          {/* Search Bar */}
-          <div className="px-4 mt-3">
-            <div className="flex items-center gap-2 rounded-full bg-white border border-slate-200 px-3.5 py-2.5 shadow-sm focus-within:border-blue-500">
-              <Search className="w-4 h-4 text-slate-400 shrink-0" />
-              <input
-                type="text"
-                value={suppQuery}
-                onChange={(e) => {
-                  setSuppQuery(e.target.value);
-                  setLimit(24);
-                }}
-                placeholder="Search whey, creatine, vitamin D, ashwagandha..."
-                className="w-full bg-transparent text-xs text-slate-900 placeholder-slate-400 focus:outline-none"
-              />
-            </div>
-          </div>
-
-          {/* Category Filter Pills */}
-          <div className="flex gap-1.5 overflow-x-auto no-scrollbar px-4 mt-2.5 pb-1">
-            <button
-              type="button"
-              onClick={() => {
-                setSuppCategory("");
-                setLimit(24);
-              }}
-              className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-all ${
-                suppCategory === ""
-                  ? "bg-blue-600 text-white border-blue-600"
-                  : "bg-white text-slate-600 border-slate-200"
-              }`}
-            >
-              All
-            </button>
-            {suppCategories.map((c) => (
-              <button
-                key={c.category}
-                type="button"
-                onClick={() => {
-                  setSuppCategory(c.category);
-                  setLimit(24);
-                }}
-                className={`shrink-0 px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-all ${
-                  suppCategory === c.category
-                    ? "bg-blue-600 text-white border-blue-600"
-                    : "bg-white text-slate-600 border-slate-200"
-                }`}
-              >
-                {c.category} ({c.count})
-              </button>
-            ))}
-          </div>
-
-          {/* Grid */}
-          <div className="px-4 mt-3">
-            {suppLoading && supplements.length === 0 ? (
-              <GlassCard className="p-6 text-center text-xs text-slate-500">
-                Loading supplement database…
-              </GlassCard>
-            ) : supplements.length === 0 ? (
-              <GlassCard className="p-6 text-center text-xs text-slate-500">
-                No supplements match your search or category filter.
-              </GlassCard>
-            ) : (
-              <>
-                <div className="grid grid-cols-2 gap-3">
-                  {supplements.map((s) => (
-                    <SupplementCard
-                      key={s.id}
-                      supplement={s}
-                      onSelect={(rec) => {
-                        setDetailImgFailed(false);
-                        setSelectedSupplement(rec);
-                      }}
-                    />
-                  ))}
-                </div>
-
-                {supplements.length < totalSupplements && (
-                  <button
-                    type="button"
-                    onClick={() => setLimit((l) => l + 24)}
-                    className="w-full mt-4 py-2.5 rounded-full bg-white border border-slate-200 text-xs font-bold text-blue-600 hover:bg-blue-50"
-                  >
-                    Load more ({supplements.length} of {totalSupplements})
-                  </button>
-                )}
-              </>
-            )}
-          </div>
-
-          <p className="mx-4 mt-4 text-center text-[10px] text-slate-400 flex items-center justify-center gap-1">
-            <Info className="w-3 h-3" /> General supplement catalogue — always verify product labels &amp; consult a professional.
-          </p>
-        </>
+        <div className="px-2.5 mt-2.5 flex-1">
+          <SupplementDiscoverySection />
+        </div>
       ) : (
         <>
           <div className="px-4 mt-3">
