@@ -8,10 +8,6 @@ from sqlalchemy.orm import Session
 from backend.dependencies import get_current_user, get_db, verify_csrf_header
 from database.models.user import User
 from database.models.user_tracker_state import UserTrackerState
-from database.session import engine
-
-# Ensure table exists in SQLite/PostgreSQL
-UserTrackerState.__table__.create(bind=engine, checkfirst=True)
 
 router = APIRouter(prefix="/api/tracker", tags=["tracker"])
 

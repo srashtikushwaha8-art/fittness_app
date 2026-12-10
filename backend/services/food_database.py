@@ -11,9 +11,6 @@ from sqlalchemy.orm import Session
 
 from backend.repositories import diet_system_repo
 from database.models.food_catalog_cache import FoodCatalogCache
-from database.session import engine
-
-FoodCatalogCache.__table__.create(bind=engine, checkfirst=True)
 
 _HEADERS = {"User-Agent": "FitWiseApp/1.0 (https://fitwise.local; dev@fitwise.local)"}
 _QUERY_CACHE: Dict[str, Tuple[float, List[Dict[str, Any]]]] = {}

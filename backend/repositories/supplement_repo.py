@@ -6,9 +6,6 @@ from sqlalchemy import func, or_
 from sqlalchemy.orm import Session
 
 from database.models.supplement import Supplement
-from database.session import engine
-
-Supplement.__table__.create(bind=engine, checkfirst=True)
 
 _ROOT = Path(__file__).resolve().parent.parent.parent
 _JSON_CANDIDATES = [

@@ -10,9 +10,6 @@ from sqlalchemy.orm import Session
 
 from backend.core import config
 from database.models.image_mapping import ImageMapping
-from database.session import engine
-
-ImageMapping.__table__.create(bind=engine, checkfirst=True)
 
 _HEADERS = {"User-Agent": "FitWiseApp/1.0 (https://fitwise.local; dev@fitwise.local)"}
 
