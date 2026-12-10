@@ -6,7 +6,7 @@ from typing import Literal, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from pydantic import BaseModel, Field
-from sqlalchemy import Float, Integer, String, text
+from sqlalchemy import Float, Integer, String, inspect, text
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from backend.core import config
@@ -43,12 +43,15 @@ class OtpRecord(Base):
 def _ensure_schema() -> None:
     OtpRecord.__table__.create(bind=engine, checkfirst=True)
     with engine.begin() as conn:
-        cols = [row[1] for row in conn.execute(text("PRAGMA table_info(users)")).fetchall()]
-        if "phone" not in cols:
-            conn.execute(text("ALTER TABLE users ADD COLUMN phone VARCHAR(24)"))
-        otp_cols = [row[1] for row in conn.execute(text("PRAGMA table_info(otp_codes)")).fetchall()]
-        if "last_sent_at" not in otp_cols:
-            conn.execute(text("ALTER TABLE otp_codes ADD COLUMN last_sent_at FLOAT DEFAULT 0.0"))
+        inspector = inspect(conn)
+        if inspector.has_table("users"):
+            cols = {c["name"] for c in inspector.get_columns("users")}
+            if "phone" not in cols:
+                conn.execute(text("ALTER TABLE users ADD COLUMN phone VARCHAR(24)"))
+        if inspector.has_table("otp_codes"):
+            otp_cols = {c["name"] for c in inspector.get_columns("otp_codes")}
+            if "last_sent_at" not in otp_cols:
+                conn.execute(text("ALTER TABLE otp_codes ADD COLUMN last_sent_at FLOAT DEFAULT 0.0"))
 
 
 _ensure_schema()
