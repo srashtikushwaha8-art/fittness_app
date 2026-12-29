@@ -5,6 +5,7 @@ import {
   Camera,
   Check,
   ChevronRight,
+  Database,
   Droplet,
   Globe,
   HeartHandshake,
@@ -36,7 +37,8 @@ type SubScreen =
   | "suggest"
   | "language"
   | "feedback"
-  | "opencv_test";
+  | "opencv_test"
+  | "db_layout";
 
 interface SettingsPrefs {
   restSeconds: number;
@@ -139,6 +141,7 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       language: "Language Options",
       feedback: "Send Feedback",
       opencv_test: "OpenCV & Camera Test",
+      db_layout: "Database Layout (Preview)",
     };
 
     return (
@@ -311,6 +314,71 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
           </GlassCard>
         )}
 
+        {subScreen === "db_layout" && (
+          <div className="space-y-3">
+            <GlassCard className="p-4">
+              <p className="text-xs font-bold text-slate-900">
+                Database Architecture Layout (No Live Data Required)
+              </p>
+              <p className="text-[11px] text-slate-500 mt-1">
+                Clean structural preview showing how DOJO organizes its 27 relational tables across SQLite (local) and PostgreSQL 18 (production).
+              </p>
+            </GlassCard>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {[
+                {
+                  title: "1. Auth & User Profiles",
+                  tables: ["users", "sessions", "profiles", "audit_log", "otp_codes"],
+                  fields: "id, name, email, phone, password_hash, height_cm, weight_kg, goal, activity",
+                },
+                {
+                  title: "2. Unified 4-API Food DB",
+                  tables: ["food_sources", "food_categories", "foods", "food_nutrients", "food_images", "food_ingredients", "food_servings"],
+                  fields: "food_id, source_id, name, category, calories_100g, protein_100g, carbs_100g, fat_100g",
+                },
+                {
+                  title: "3. AI Diet & Daily Logs",
+                  tables: ["combined_foods", "daily_food_logs", "saved_meal_plans", "user_diet_preferences"],
+                  fields: "user_id, meal_slot, quantity_g, calories, protein, allergies, cuisine",
+                },
+                {
+                  title: "4. Supplements & Media",
+                  tables: ["supplements", "image_mappings", "food_catalog_cache", "food_items"],
+                  fields: "slug, name, category, ingredients, serving_size, safety_notes, image_url",
+                },
+                {
+                  title: "5. OpenCV Workouts & Habits",
+                  tables: ["cv_workout_sessions", "user_tracker_states", "exercise_records", "nutrition_records", "progress_records", "recommendations", "wellness_screenings"],
+                  fields: "exercise, total_reps, duration_sec, avg_visibility, avg_fps, habits_json, weight_logs_json",
+                },
+              ].map((box) => (
+                <GlassCard key={box.title} className="p-4 space-y-2.5 border-dashed border-2 border-slate-300">
+                  <div className="flex items-center gap-2">
+                    <div className="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center">
+                      <Database className="w-4 h-4" />
+                    </div>
+                    <h3 className="text-xs font-extrabold text-slate-900">{box.title}</h3>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {box.tables.map((t) => (
+                      <span
+                        key={t}
+                        className="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[10px] font-semibold text-slate-700"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <p className="text-[10px] text-slate-500 border-t border-slate-100 pt-2">
+                    <span className="font-semibold text-slate-700">Columns:</span> {box.fields}
+                  </p>
+                </GlassCard>
+              ))}
+            </div>
+          </div>
+        )}
+
         {(subScreen === "suggest" || subScreen === "feedback") && (
           <GlassCard className="p-4 space-y-3">
             <p className="text-xs text-slate-600">
@@ -405,6 +473,13 @@ export const SettingsScreen: React.FC<SettingsScreenProps> = ({
       sub: prefs.voiceEnabled ? `${prefs.voiceRate}x` : "Off",
       icon: <Mic className="w-4 h-4 text-white" />,
       bg: "bg-amber-500",
+    },
+    {
+      key: "db_layout",
+      label: "Database Layout (Preview)",
+      sub: "27 tables • Schema boxes",
+      icon: <Database className="w-4 h-4 text-white" />,
+      bg: "bg-emerald-600",
     },
     {
       key: "opencv_test",

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Bot, Camera, CheckCircle2 } from "lucide-react";
 import { BackgroundBlobs } from "./components/BackgroundBlobs";
 import { BottomNav } from "./components/BottomNav";
+import { DesktopSidebar } from "./components/DesktopSidebar";
 import { DojoIntroLoader } from "./components/DojoIntroLoader";
 import { DEFAULT_HABITS, DEFAULT_TASKS } from "./data/appData";
 import { apiGetProfile, apiGetTrackerState, apiSaveTrackerState, apiSendOtp, OtpSendResult } from "./services/api";
@@ -216,9 +217,8 @@ export function App() {
   };
 
   return (
-    <div className="min-h-[100dvh] bg-[#E2E8F0] text-slate-900 flex flex-col items-center justify-center sm:py-6 sm:px-4">
-      {/* Mobile-First Viewport Frame (375px - 420px) */}
-      <div className="relative w-full max-w-[420px] min-h-[100dvh] sm:min-h-[740px] sm:max-h-[860px] sm:rounded-[38px] bg-[#F5F7FA] sm:border sm:border-slate-300/80 sm:shadow-[0_24px_60px_rgba(15,23,42,0.18)] overflow-hidden flex flex-col">
+    <div className="min-h-[100dvh] w-full bg-[#F5F7FA] text-slate-900 flex flex-col">
+      <div className="relative w-full min-h-[100dvh] bg-[#F5F7FA] overflow-x-hidden flex flex-col md:flex-row">
         <BackgroundBlobs />
 
         {/* Floating Toast */}
@@ -226,15 +226,35 @@ export function App() {
           <div
             role="status"
             aria-live="polite"
-            className="absolute top-4 left-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-medium shadow-lg"
+            className="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-slate-900 text-white text-xs font-medium shadow-lg max-w-sm"
           >
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{toast}</span>
           </div>
         )}
 
+        {/* Full-screen Desktop Sidebar (Main App only) */}
+        {!showIntro && appMode === "main" && (
+          <DesktopSidebar activeTab={mainTab} onChange={setMainTab} profile={profile} />
+        )}
+
         {/* Scrollable Screen Content */}
-        <main className="relative z-10 flex-1 flex flex-col overflow-y-auto no-scrollbar">
+        <main
+          className={`relative z-10 flex-1 min-w-0 flex flex-col overflow-y-auto no-scrollbar ${
+            !showIntro && appMode === "auth"
+              ? "items-center justify-center md:p-8"
+              : "w-full"
+          }`}
+        >
+          <div
+            className={
+              showIntro
+                ? "w-full min-h-[100dvh] flex flex-col"
+                : appMode === "auth"
+                ? "w-full max-w-[460px] min-h-[100dvh] sm:min-h-0 sm:rounded-3xl bg-[#F5F7FA] sm:bg-white sm:border sm:border-slate-200/80 sm:shadow-xl overflow-hidden flex flex-col"
+                : "w-full max-w-6xl mx-auto flex-1 flex flex-col md:px-6 lg:px-8 md:py-4"
+            }
+          >
           {showIntro ? (
             <DojoIntroLoader onComplete={() => setShowIntro(false)} />
           ) : appMode === "auth" ? (
@@ -524,9 +544,10 @@ export function App() {
               )}
             </>
           )}
+          </div>
         </main>
 
-        {appMode === "main" && (
+        {!showIntro && appMode === "main" && (
           <BottomNav activeTab={mainTab} onChange={setMainTab} />
         )}
       </div>
