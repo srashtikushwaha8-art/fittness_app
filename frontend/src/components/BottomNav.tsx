@@ -27,7 +27,7 @@ export const BottomNav: React.FC<BottomNavProps> = ({ activeTab, onChange }) => 
   return (
     <nav
       aria-label="Main navigation"
-      className="sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5"
+      className="md:hidden sticky bottom-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 px-1 py-1.5"
     >
       <div className="grid grid-cols-6 items-center">
         {NAV_ITEMS.map((item) => {

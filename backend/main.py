@@ -111,7 +111,5 @@ if media_dir.exists():
 # Keep this mount last so frontend paths cannot shadow API routes.
 frontend_root = Path(__file__).resolve().parent.parent / "frontend"
 frontend_dist = frontend_root / "dist"
-if (frontend_root / "js").exists():
-    app.mount("/js", StaticFiles(directory=frontend_root / "js"), name="legacy-js")
 static_dir = frontend_dist if frontend_dist.exists() else frontend_root
 app.mount("/", StaticFiles(directory=static_dir, html=True), name="frontend")

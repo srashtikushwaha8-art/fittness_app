@@ -236,18 +236,18 @@ def compute_visibility_pct(lm, exercise: str = "squats") -> int:
         left = _side_vis(lm, [11, 23, 25])
         right = _side_vis(lm, [12, 24, 26])
     else:
-        left = _side_vis(lm, [11, 13, 23, 25, 27])
-        right = _side_vis(lm, [12, 14, 24, 26, 28])
+        left = _side_vis(lm, [11, 13, 23, 25])
+        right = _side_vis(lm, [12, 14, 24, 26])
     return int(round(max(left, right) * 100.0))
 
 
 @dataclass
 class SquatThresholds:
     min_visibility_pct: int = 40
-    stand_knee_min: float = 155.0
-    descend_knee_max: float = 148.0
-    bottom_knee_max: float = 118.0
-    ascend_knee_min: float = 125.0
+    stand_knee_min: float = 150.0
+    descend_knee_max: float = 145.0
+    bottom_knee_max: float = 122.0
+    ascend_knee_min: float = 128.0
     max_torso_lean_deg: float = 42.0
     max_knee_asymmetry_deg: float = 22.0
 
@@ -500,39 +500,40 @@ class ExerciseSessionTracker:
         return feedback, depth_pct
 
     def _step_bicep_curls(self, angles: Dict[str, int], now: float) -> Tuple[List[dict], int]:
-        avg_elbow = (angles["left_elbow"] + angles["right_elbow"]) / 2.0
+        # Track the actively curling arm (supports both single-arm and two-arm curls)
+        active_elbow = float(min(angles["left_elbow"], angles["right_elbow"]))
         torso_lean = angles["torso_inclination"]
-        depth_pct = int(max(0, min(100, round((160.0 - avg_elbow) / (160.0 - 45.0) * 100.0))))
+        depth_pct = int(max(0, min(100, round((160.0 - active_elbow) / (160.0 - 50.0) * 100.0))))
         feedback: List[dict] = []
 
         if self.state == "COMPLETED REP":
             self.state = "STANDING"
 
         if self.state == "STANDING":
-            if avg_elbow < 140.0:
+            if active_elbow < 130.0:
                 self.state = "DESCENDING"
                 self.reached_bottom = False
-                self.min_angle_in_rep = avg_elbow
+                self.min_angle_in_rep = active_elbow
                 self.max_torso_lean_in_rep = torso_lean
                 self.rep_had_issue = False
         elif self.state == "DESCENDING":
-            self.min_angle_in_rep = min(self.min_angle_in_rep, avg_elbow)
+            self.min_angle_in_rep = min(self.min_angle_in_rep, active_elbow)
             self.max_torso_lean_in_rep = max(self.max_torso_lean_in_rep, torso_lean)
-            if avg_elbow <= 58.0:
+            if active_elbow <= 72.0:
                 self.state = "BOTTOM"
                 self.reached_bottom = True
-            elif avg_elbow >= 152.0:
+            elif active_elbow >= 140.0:
                 self.state = "STANDING"
-                if self.min_angle_in_rep < 125.0:
+                if self.min_angle_in_rep < 115.0:
                     self.incomplete_warning_until = now + 2.0
                     self._record_issue("Curl all the way up.")
         elif self.state == "BOTTOM":
             self.max_torso_lean_in_rep = max(self.max_torso_lean_in_rep, torso_lean)
-            if avg_elbow > 70.0:
+            if active_elbow > 82.0:
                 self.state = "ASCENDING"
         elif self.state == "ASCENDING":
             self.max_torso_lean_in_rep = max(self.max_torso_lean_in_rep, torso_lean)
-            if avg_elbow >= 150.0 and self.reached_bottom:
+            if active_elbow >= 132.0 and self.reached_bottom:
                 self.state = "COMPLETED REP"
                 self.rep_count += 1
                 self.rep_completed_until = now + 1.8
@@ -959,50 +960,8 @@ class ExerciseSessionTracker:
         }
 
 
-def analyze_image_bytes(img_bytes: bytes, tracker: ExerciseSessionTracker) -> dict:
-    """Decode JPEG bytes, run MediaPipe Pose, and update tracker state."""
-    if not CV2_AVAILABLE:
-        return {
-            "detected": False,
-            "engine": "unavailable",
-            "landmarks": [],
-            "angles": {},
-            "feedback": [{"type": "error", "color": "red", "text": "OpenCV is not installed on the server."}],
-            "exercise": tracker.exercise,
-            "exercise_label": SUPPORTED_EXERCISES.get(tracker.exercise, "SQUAT"),
-            "fps": 0,
-            "visibility_pct": 0,
-            "rep_count": tracker.rep_count,
-            "correct_reps": tracker.correct_reps,
-            "incorrect_reps": tracker.incorrect_reps,
-            "state": tracker.state,
-            "status": "ERROR",
-            "depth_pct": 0,
-            "summary": tracker.get_summary(),
-        }
-
-    arr = np.frombuffer(img_bytes, dtype=np.uint8)
-    frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
-    if frame is None:
-        return {
-            "detected": False,
-            "engine": "opencv-only",
-            "landmarks": [],
-            "angles": {},
-            "feedback": [{"type": "warn", "color": "orange", "text": "Could not decode camera frame."}],
-            "exercise": tracker.exercise,
-            "exercise_label": SUPPORTED_EXERCISES.get(tracker.exercise, "SQUAT"),
-            "fps": 0,
-            "visibility_pct": 0,
-            "rep_count": tracker.rep_count,
-            "correct_reps": tracker.correct_reps,
-            "incorrect_reps": tracker.incorrect_reps,
-            "state": tracker.state,
-            "status": "NO FRAME",
-            "depth_pct": 0,
-            "summary": tracker.get_summary(),
-        }
-
+def analyze_bgr_frame(frame: "np.ndarray", tracker: ExerciseSessionTracker) -> dict:
+    """Run MediaPipe Pose on a BGR OpenCV frame and update tracker state."""
     landmarker = get_landmarker()
     if landmarker is None:
         return {
@@ -1069,3 +1028,50 @@ def analyze_image_bytes(img_bytes: bytes, tracker: ExerciseSessionTracker) -> di
         "landmarks": points,
         **state_payload,
     }
+
+
+def analyze_image_bytes(img_bytes: bytes, tracker: ExerciseSessionTracker) -> dict:
+    """Decode JPEG bytes, run MediaPipe Pose, and update tracker state."""
+    if not CV2_AVAILABLE:
+        return {
+            "detected": False,
+            "engine": "unavailable",
+            "landmarks": [],
+            "angles": {},
+            "feedback": [{"type": "error", "color": "red", "text": "OpenCV is not installed on the server."}],
+            "exercise": tracker.exercise,
+            "exercise_label": SUPPORTED_EXERCISES.get(tracker.exercise, "SQUAT"),
+            "fps": 0,
+            "visibility_pct": 0,
+            "rep_count": tracker.rep_count,
+            "correct_reps": tracker.correct_reps,
+            "incorrect_reps": tracker.incorrect_reps,
+            "state": tracker.state,
+            "status": "ERROR",
+            "depth_pct": 0,
+            "summary": tracker.get_summary(),
+        }
+
+    arr = np.frombuffer(img_bytes, dtype=np.uint8)
+    frame = cv2.imdecode(arr, cv2.IMREAD_COLOR)
+    if frame is None:
+        return {
+            "detected": False,
+            "engine": "opencv-only",
+            "landmarks": [],
+            "angles": {},
+            "feedback": [{"type": "warn", "color": "orange", "text": "Could not decode camera frame."}],
+            "exercise": tracker.exercise,
+            "exercise_label": SUPPORTED_EXERCISES.get(tracker.exercise, "SQUAT"),
+            "fps": 0,
+            "visibility_pct": 0,
+            "rep_count": tracker.rep_count,
+            "correct_reps": tracker.correct_reps,
+            "incorrect_reps": tracker.incorrect_reps,
+            "state": tracker.state,
+            "status": "NO FRAME",
+            "depth_pct": 0,
+            "summary": tracker.get_summary(),
+        }
+
+    return analyze_bgr_frame(frame, tracker)

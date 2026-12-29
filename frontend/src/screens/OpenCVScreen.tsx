@@ -113,6 +113,8 @@ export const OpenCVScreen: React.FC = () => {
   const [backendReady, setBackendReady] = useState<boolean | null>(null);
   const [wsConnected, setWsConnected] = useState(false);
   const [cameraActive, setCameraActive] = useState(false);
+  const [localOpenCvActive, setLocalOpenCvActive] = useState(false);
+  const [localStreamKey, setLocalStreamKey] = useState(0);
   const [cameraError, setCameraError] = useState<string | null>(null);
   const [uploadedVideoUrl, setUploadedVideoUrl] = useState<string | null>(null);
 
@@ -171,6 +173,39 @@ export const OpenCVScreen: React.FC = () => {
     return () => window.clearInterval(id);
   }, [analyzing, paused]);
 
+  // Poll telemetry when local OpenCV webcam stream fallback is active
+  useEffect(() => {
+    if (!localOpenCvActive) return;
+    const id = window.setInterval(() => {
+      fetch(`/api/posture/local-webcam/telemetry?exercise=${encodeURIComponent(exerciseRef.current)}`)
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (!data) return;
+          if (data.error) {
+            setCameraError(data.error);
+            setLocalOpenCvActive(false);
+            setCameraActive(false);
+            setAnalyzing(false);
+            setTrackingStatus("CAMERA ERROR");
+            return;
+          }
+          setFps(data.fps ?? 0);
+          setVisibilityPct(data.visibility_pct ?? 0);
+          setDepthPct(data.depth_pct ?? 0);
+          setRepCount(data.rep_count ?? 0);
+          setCorrectReps(data.correct_reps ?? 0);
+          setIncorrectReps(data.incorrect_reps ?? 0);
+          setExerciseState(data.state || "STANDING");
+          setTrackingStatus(data.status || "TRACKING");
+          setFeedback(data.feedback || []);
+          setAngles(data.angles || {});
+          if (data.summary) latestSummaryRef.current = data.summary;
+        })
+        .catch(() => {});
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [localOpenCvActive]);
+
   const stopCamera = useCallback(() => {
     if (streamRef.current) {
       streamRef.current.getTracks().forEach((t) => t.stop());
@@ -179,8 +214,12 @@ export const OpenCVScreen: React.FC = () => {
     if (videoRef.current && mode === "camera") {
       videoRef.current.srcObject = null;
     }
+    if (localOpenCvActive) {
+      fetch("/api/posture/local-webcam/stop", { method: "POST" }).catch(() => {});
+      setLocalOpenCvActive(false);
+    }
     setCameraActive(false);
-  }, [mode]);
+  }, [mode, localOpenCvActive]);
 
   const closeWebSocket = useCallback(() => {
     if (wsRef.current) {
@@ -195,9 +234,28 @@ export const OpenCVScreen: React.FC = () => {
     setWsConnected(false);
   }, []);
 
-  const startCamera = async () => {
+  const activateLocalOpenCvCam = () => {
     setCameraError(null);
+    fetch(`/api/posture/local-webcam/start?exercise=${encodeURIComponent(exerciseRef.current)}`, {
+      method: "POST",
+    }).catch(() => {});
+    setLocalStreamKey((k) => k + 1);
+    setLocalOpenCvActive(true);
+    setCameraActive(true);
+    setAnalyzing(true);
+    setPaused(false);
+    setTrackingStatus("TRACKING");
+  };
+
+  const startCamera = async (): Promise<"browser" | "local" | false> => {
+    setCameraError(null);
+    const isLocalHost =
+      window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1";
     if (!navigator.mediaDevices?.getUserMedia) {
+      if (isLocalHost) {
+        activateLocalOpenCvCam();
+        return "local";
+      }
       setCameraError("Camera API is unavailable in this browser.");
       return false;
     }
@@ -222,8 +280,12 @@ export const OpenCVScreen: React.FC = () => {
         await videoRef.current.play();
       }
       setCameraActive(true);
-      return true;
+      return "browser";
     } catch (err) {
+      if (isLocalHost) {
+        activateLocalOpenCvCam();
+        return "local";
+      }
       const msg =
         err instanceof DOMException && err.name === "NotAllowedError"
           ? "Camera permission denied. Allow webcam access or upload a workout video."
@@ -322,9 +384,11 @@ export const OpenCVScreen: React.FC = () => {
   const handleStart = async () => {
     setWorkoutSummary(null);
     if (mode === "camera" && !cameraActive) {
-      const ok = await startCamera();
-      if (!ok) return;
+      const camMode = await startCamera();
+      if (!camMode) return;
+      if (camMode === "local") return;
     }
+    if (localOpenCvActive) return;
     if (mode === "upload" && videoRef.current && uploadedVideoUrl) {
       videoRef.current.play().catch(() => {});
     }
@@ -339,6 +403,10 @@ export const OpenCVScreen: React.FC = () => {
     const nextPaused = !paused;
     setPaused(nextPaused);
     setTrackingStatus(nextPaused ? "PAUSED" : "TRACKING");
+    if (localOpenCvActive) {
+      fetch(`/api/posture/local-webcam/pause?paused=${nextPaused}`, { method: "POST" }).catch(() => {});
+      return;
+    }
     if (mode === "upload" && videoRef.current) {
       if (nextPaused) videoRef.current.pause();
       else videoRef.current.play().catch(() => {});
@@ -402,6 +470,9 @@ export const OpenCVScreen: React.FC = () => {
     setFeedback([]);
     setWorkoutSummary(null);
     latestSummaryRef.current = null;
+    if (localOpenCvActive) {
+      fetch("/api/posture/local-webcam/reset", { method: "POST" }).catch(() => {});
+    }
     if (wsRef.current && wsRef.current.readyState === WebSocket.OPEN) {
       wsRef.current.send(JSON.stringify({ action: "reset" }));
     }
@@ -563,28 +634,73 @@ export const OpenCVScreen: React.FC = () => {
       {/* CENTER: LARGE LIVE CAMERA PREVIEW + SKELETON OVERLAY */}
       <div className="px-3 sm:px-5 pt-3">
         <div className="relative rounded-2xl overflow-hidden bg-black aspect-[4/3] sm:aspect-[16/10] border border-slate-800 shadow-lg">
-          <video
-            ref={videoRef}
-            src={mode === "upload" && uploadedVideoUrl ? uploadedVideoUrl : undefined}
-            controls={mode === "upload" && Boolean(uploadedVideoUrl)}
-            loop
-            playsInline
-            muted={mode === "camera"}
-            className={`w-full h-full object-cover ${
-              (mode === "camera" && !cameraActive) || (mode === "upload" && !uploadedVideoUrl)
-                ? "hidden"
-                : "block"
-            }`}
-          />
+          {localOpenCvActive ? (
+            <img
+              src={`/api/posture/local-webcam/frame?t=${localStreamKey}`}
+              alt="Live OpenCV Pose Tracking"
+              onLoad={() => {
+                if (localOpenCvActive) {
+                  window.setTimeout(() => setLocalStreamKey((k) => k + 1), 35);
+                }
+              }}
+              onError={() => {
+                if (localOpenCvActive) {
+                  window.setTimeout(() => setLocalStreamKey((k) => k + 1), 150);
+                }
+              }}
+              className="w-full h-full object-contain"
+            />
+          ) : (
+            <video
+              ref={videoRef}
+              src={mode === "upload" && uploadedVideoUrl ? uploadedVideoUrl : undefined}
+              controls={mode === "upload" && Boolean(uploadedVideoUrl)}
+              loop
+              playsInline
+              muted={mode === "camera"}
+              className={`w-full h-full object-cover ${
+                (mode === "camera" && !cameraActive) || (mode === "upload" && !uploadedVideoUrl)
+                  ? "hidden"
+                  : "block"
+              }`}
+            />
+          )}
 
           {/* Idle / Error Placeholder */}
-          {((mode === "camera" && !cameraActive) || (mode === "upload" && !uploadedVideoUrl)) && (
+          {((mode === "camera" && !cameraActive && !localOpenCvActive) ||
+            (mode === "upload" && !uploadedVideoUrl)) && (
             <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
               <div className="w-14 h-14 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center">
                 <Camera className="w-7 h-7 text-emerald-400" />
               </div>
               {cameraError ? (
-                <p className="text-xs sm:text-sm text-red-400 font-semibold max-w-sm">{cameraError}</p>
+                <div className="space-y-3 max-w-sm">
+                  <p className="text-xs sm:text-sm text-red-400 font-semibold">{cameraError}</p>
+                  {mode === "camera" && (
+                    <div className="flex flex-wrap items-center justify-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCameraError(null);
+                          void startCamera();
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-emerald-500 text-slate-950 text-xs font-bold hover:bg-emerald-400"
+                      >
+                        Retry Camera
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setCameraError(null);
+                          setMode("upload");
+                        }}
+                        className="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs font-bold hover:bg-slate-700"
+                      >
+                        Upload Video Instead
+                      </button>
+                    </div>
+                  )}
+                </div>
               ) : (
                 <p className="text-xs sm:text-sm text-slate-300 font-medium max-w-sm">
                   {mode === "camera"
